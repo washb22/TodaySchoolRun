@@ -41,7 +41,7 @@ export default function ChatListScreen({navigation}: ChatListScreenProps) {
         return {
           ...room,
           user: otherInfo?.nickname || room.user || '알 수 없음',
-          avatar: otherInfo?.avatar || room.avatar || '🧔',
+          avatar: otherInfo?.avatar || room.avatar || '👩',
           messages: room.messages || [],
           unread:
             room.unreadCount && room.unreadCount[state.uid!]

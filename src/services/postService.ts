@@ -396,7 +396,7 @@ export async function addComment(
   const batch = firestore().batch();
 
   const displayName = comment.isAnonymous ? '익명의 엄마' : comment.user;
-  const displayAvatar = comment.isAnonymous ? '🧔' : comment.avatar;
+  const displayAvatar = comment.isAnonymous ? '👩' : comment.avatar;
 
   const data: Record<string, any> = {
     ...comment,
@@ -487,7 +487,7 @@ export async function addReply(
   },
 ) {
   const displayName = reply.isAnonymous ? '익명의 엄마' : reply.user;
-  const displayAvatar = reply.isAnonymous ? '🧔' : reply.avatar;
+  const displayAvatar = reply.isAnonymous ? '👩' : reply.avatar;
 
   const data: Record<string, any> = {
     ...reply,

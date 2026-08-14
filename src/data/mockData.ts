@@ -119,7 +119,7 @@ export interface UserProfile {
 
 export const INITIAL_USER: UserProfile = {
   nickname: '',
-  avatar: '🧔',
+  avatar: '👩',
   bio: '',
   postCount: 0,
   likeCount: 0,

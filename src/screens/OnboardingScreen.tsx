@@ -17,7 +17,7 @@ import {useApp} from '../context/AppContext';
 import {useTheme, Theme} from '../theme';
 import type {OnboardingScreenProps} from '../navigation/types';
 
-const AVATARS = ['🧔', '👨', '👴', '🧑', '👨‍🦳', '👨‍🍳', '💪', '🏕️', '⛺', '🎮', '🎸', '📚'];
+const AVATARS = ['👩', '👩‍🦰', '👩‍🦱', '👩‍🦳', '🧑', '🌷', '☕', '🌿', '📚', '🎨', '🎵', '🏃‍♀️'];
 
 const AGE_GROUPS = [
   {label: '임신중', value: 'expecting'},
@@ -68,7 +68,7 @@ export default function OnboardingScreen({navigation}: OnboardingScreenProps) {
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [agreePrivacy, setAgreePrivacy] = useState(false);
   const [nickname, setNickname] = useState(state.user.nickname || '');
-  const [avatar, setAvatar] = useState(state.user.avatar || '🧔');
+  const [avatar, setAvatar] = useState(state.user.avatar || '👩');
   const [childInfo, setChildInfo] = useState<ChildInfo>({
     count: 1,
     children: makeEmptyChildren(1),

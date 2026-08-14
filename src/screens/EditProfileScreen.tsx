@@ -20,7 +20,7 @@ import type {EditProfileScreenProps} from '../navigation/types';
 
 const isUrl = (str: string) => str.startsWith('http://') || str.startsWith('https://');
 
-const AVATARS = ['🧔', '👨', '👴', '🧑', '👨‍🦳', '👨‍🍳', '💪', '🏕️', '⛺', '🎮', '🎸', '📚'];
+const AVATARS = ['👩', '👩‍🦰', '👩‍🦱', '👩‍🦳', '🧑', '🌷', '☕', '🌿', '📚', '🎨', '🎵', '🏃‍♀️'];
 
 const AGE_GROUPS = [
   {label: '임신중', value: 'expecting'},

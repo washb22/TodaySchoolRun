@@ -70,10 +70,10 @@ export async function getBlockedUsersWithInfo(userId: string): Promise<BlockedUs
       results.push({
         userId: uid,
         nickname: data?.nickname || '알 수 없는 사용자',
-        avatar: data?.avatar || '🧔',
+        avatar: data?.avatar || '👩',
       });
     } catch {
-      results.push({userId: uid, nickname: '알 수 없는 사용자', avatar: '🧔'});
+      results.push({userId: uid, nickname: '알 수 없는 사용자', avatar: '👩'});
     }
   }
   return results;

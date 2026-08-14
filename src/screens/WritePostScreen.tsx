@@ -127,7 +127,7 @@ export default function WritePostScreen({navigation, route}: WritePostScreenProp
         const newPostId = await postService.createPost({
           user: isAnonymous ? '익명의 엄마' : state.user.nickname,
           userId: state.uid,
-          avatar: isAnonymous ? '🧔' : state.user.avatar,
+          avatar: isAnonymous ? '👩' : state.user.avatar,
           category: selectedBoard.category,
           title: title.trim(),
           text: content.trim(),
@@ -142,7 +142,7 @@ export default function WritePostScreen({navigation, route}: WritePostScreenProp
           post: {
             id: newPostId,
             user: isAnonymous ? '익명의 엄마' : state.user.nickname,
-            avatar: isAnonymous ? '🧔' : state.user.avatar,
+            avatar: isAnonymous ? '👩' : state.user.avatar,
             category: selectedBoard.category,
             title: title.trim(),
             text: content.trim(),

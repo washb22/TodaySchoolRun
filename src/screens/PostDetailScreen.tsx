@@ -230,7 +230,7 @@ export default function PostDetailScreen({route, navigation}: PostDetailScreenPr
     setSubmitting(true);
     try {
       const commentUser = isAnonymousComment ? 'ÏùµÎ™ÖÏùò ÏóÑÎßà' : state.user.nickname;
-      const commentAvatar = isAnonymousComment ? 'üßî' : state.user.avatar;
+      const commentAvatar = isAnonymousComment ? 'üë©' : state.user.avatar;
 
       if (replyTo) {
         await postService.addReply(postId, replyTo.commentId, {
@@ -446,5 +446,702 @@ export default function PostDetailScreen({route, navigation}: PostDetailScreenPr
 
       <KeyboardAvoidingView
         style={s.flex}
-        behavior={Platform.OS === 'ios' ? 'ﬂçz∂âûÀk∫wµÁ@ÄÄÄÄÄΩQΩ’ç°Öâ±ï=¡Öç•—‰¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ•Ù4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏº®ÅIï¡±•ïÃÄ®ΩÙ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌô•±—ï…ïëIï¡±•ïÃπµÖ¿°…ï¡±‰ÄÙ¯Ä†4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒY•ï‹Å≠ï‰ıÌ…ï¡±‰π•ëÙÅÕ—Â±îıÌÃπ…ï¡±Â%—ïµÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπ…ï¡±ÂŸÖ—Ö…Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπ…ï¡±ÂŸÖ—Ö…Qï·—Ù˘Ì…ï¡±‰πÖŸÖ—Ö…ÙΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπçΩµµïπ—Ωπ—ïπ—Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπçΩµµïπ—!ïÖëï…Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπçΩµµïπ—UÕï…Ù˘Ì…ï¡±‰π’Õï…ÙΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌ…ï¡±‰π•ÕπΩπÂµΩ’ÃÄòòÄ†4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπÖπΩπ	ÖëùïÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπÖπΩπ	ÖëùïQï·—Ù˚≤v◊Æ™ΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ•Ù4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπçΩµµïπ—Q•µïÙ˘Ì…ï¡±‰π—•µïÙΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπçΩµµïπ—Qï·—Ù˘Ì…ï¡±‰π—ï·—ÙΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπçΩµµïπ—ç—•ΩπÕÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQΩ’ç°Öâ±ï=¡Öç•—‰4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÕ—Â±îıÌÃπ…ï¡±Â	—πÙ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅΩπA…ïÕÃıÏ†§ÄÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÕï—Iï¡±ÂQº°ÌçΩµµïπ—%êËÅ•—ï¥π•ê∞Å’Õï…9ÖµîËÅ…ï¡±‰π’Õï…Ù§4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÙ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅ°•—M±Ω¿ıÌÌ—Ω¿ËÄ‡∞ÅâΩ——Ω¥ËÄ‡∞Å±ïô–ËÄ‡∞Å…•ù°–ËÄ·ıÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ%çΩ∏ÅπÖµîÙâÖ……Ω‹µ’πëºµΩ’—±•πîàÅÕ•ÈîıÏƒÕÙÅçΩ±Ω»ıÌ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…ÂÙÄº¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπ…ï¡±Â	—πQï·—Ù¯ÉÆ.◊™‚ ÉÆ.≥™‚¿ΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩQΩ’ç°Öâ±ï=¡Öç•—‰¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌ…ï¡±‰π’Õï…%êÄòòÅ…ï¡±‰π’Õï…%êÄÙÙÙÅÕ—Ö—îπ’•êÄòòÄ†4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQΩ’ç°Öâ±ï=¡Öç•—‰4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÕ—Â±îıÌÃπ…ï¡±Â	—πÙ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅΩπA…ïÕÃıÏ†§ÄÙ¯Å°Öπë±ïï±ï—ïIï¡±‰°•—ï¥π•ê∞Å…ï¡±‰π•ê•Ù4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅ°•—M±Ω¿ıÌÌ—Ω¿ËÄ‡∞ÅâΩ——Ω¥ËÄ‡∞Å±ïô–ËÄ‡∞Å…•ù°–ËÄ·ıÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ%çΩ∏ÅπÖµîÙâ—…ÖÕ†µΩ’—±•πîàÅÕ•ÈîıÏƒÕÙÅçΩ±Ω»ıÌ—°ïµîπçΩ±Ω…Ãπï……Ω…ÙÄº¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌmÃπ…ï¡±Â	—πQï·–∞ÅÌçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπï……Ω…ıuÙ¯É≤
-∑≤ÇpΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩQΩ’ç°Öâ±ï=¡Öç•—‰¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ•Ù4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ§•Ù4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄ§Ï4(ÄÄÄÄÄÄÄÄÄÅıÙ4(ÄÄÄÄÄÄÄÄÄÅ1•Õ—µ¡—ÂΩµ¡Ωπïπ–ıÏ4(ÄÄÄÄÄÄÄÄÄÄÄÅ±ΩÖë•πùΩµµïπ—ÃÄ¸Åπ’±∞ÄËÄ†4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπïµ¡—ÂΩµµïπ—ÕÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπïµ¡—ÂQï·—Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÉ≤V≤ûÉÆ2O™‚≤v–É≤^≤*◊Æ.#Æ.ê∏É≤ ¨ÉÆ2O™‚≤vÉÆ.≥≤VÆŒ”≤„≤jPÑ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄÄÄÄÄ§4(ÄÄÄÄÄÄÄÄÄÅÙ4(ÄÄÄÄÄÄÄÄÄÅçΩπ—ïπ—Ωπ—Ö•πï…M—Â±îıÌÃπ±•Õ—Ωπ—ïπ—Ù4(ÄÄÄÄÄÄÄÄÄÅÕ°Ω›ÕYï…—•çÖ±Mç…Ω±±%πë•çÖ—Ω»ıÌôÖ±ÕïÙ4(ÄÄÄÄÄÄÄÄº¯4(4(ÄÄÄÄÄÄÄÅÏº®ÅIï¡±‰Å•πë•çÖ—Ω»Ä®ΩÙ4(ÄÄÄÄÄÄÄÅÌ…ï¡±ÂQºÄòòÄ†4(ÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπ…ï¡±Â%πë•çÖ—Ω…Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπ…ï¡±Â%πë•çÖ—Ω…Qï·—Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌ…ï¡±ÂQºπ’Õï…9Öµï˜Æ.c≤^C™ 0ÉÆ.◊™‚ É≤zG≤ƒÉ≤íD4(ÄÄÄÄÄÄÄÄÄÄÄÄΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÒQΩ’ç°Öâ±ï=¡Öç•—‰ÅΩπA…ïÕÃıÏ†§ÄÙ¯ÅÕï—Iï¡±ÂQº°π’±∞•Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ%çΩ∏ÅπÖµîÙâç±ΩÕîàÅÕ•ÈîıÏƒŸÙÅçΩ±Ω»ıÌ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…ÂÙÄº¯4(ÄÄÄÄÄÄÄÄÄÄÄÄΩQΩ’ç°Öâ±ï=¡Öç•—‰¯4(ÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄ•Ù4(4(ÄÄÄÄÄÄÄÅÏº®ÅπΩπÂµΩ’ÃÅ•πë•çÖ—Ω»Ä®ΩÙ4(ÄÄÄÄÄÄÄÅÌ•ÕπΩπÂµΩ’ÕΩµµïπ–ÄòòÄ†4(ÄÄÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπÖπΩπ%πë•çÖ—Ω…Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπÖπΩπ%πë•çÖ—Ω…Qï·—Ù˚≤v◊Æ™≤rÛÆÜpÉ≤zG≤«ÆBßÆ.#Æ.êΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÒQΩ’ç°Öâ±ï=¡Öç•—‰ÅΩπA…ïÕÃıÏ†§ÄÙ¯ÅÕï—%ÕπΩπÂµΩ’ÕΩµµïπ–°ôÖ±Õî•Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ%çΩ∏ÅπÖµîÙâç±ΩÕîàÅÕ•ÈîıÏƒŸÙÅçΩ±Ω»ıÌ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…ÂÙÄº¯4(ÄÄÄÄÄÄÄÄÄÄÄÄΩQΩ’ç°Öâ±ï=¡Öç•—‰¯4(ÄÄÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄÄÄ•Ù4(4(ÄÄÄÄÄÄÄÅÏº®ÅΩµµïπ–Å%π¡’–Ä®ΩÙ4(ÄÄÄÄÄÄÄÄÒY•ï‹ÅÕ—Â±îıÌÃπçΩµµïπ—%π¡’—Ù¯4(ÄÄÄÄÄÄÄÄÄÄÒQΩ’ç°Öâ±ï=¡Öç•—‰4(ÄÄÄÄÄÄÄÄÄÄÄÅÕ—Â±îıÌmÃπÖπΩπQΩùù±ï	—∏∞Å•ÕπΩπÂµΩ’ÕΩµµïπ–ÄòòÅÃπÖπΩπQΩùù±ï	—πç—•ŸïuÙ4(ÄÄÄÄÄÄÄÄÄÄÄÅΩπA…ïÕÃıÏ†§ÄÙ¯ÅÕï—%ÕπΩπÂµΩ’ÕΩµµïπ–°¡…ïÿÄÙ¯ÄÖ¡…ïÿ•Ù4(ÄÄÄÄÄÄÄÄÄÄÄÅÖç—•Ÿï=¡Öç•—‰ıÏ¿∏›Ù¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÒ%çΩ∏4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅπÖµîıÌ•ÕπΩπÂµΩ’ÕΩµµïπ–Ä¸ÄùïÂîµΩôòúÄËÄùïÂîµΩôòµΩ’—±•πîùÙ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅÕ•ÈîıÏƒ—Ù4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅçΩ±Ω»ıÌ•ÕπΩπÂµΩ’ÕΩµµïπ–Ä¸Å—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰ÄËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…ÂÙ4(ÄÄÄÄÄÄÄÄÄÄÄÄº¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌmÃπÖπΩπQΩùù±ïQï·–∞Å•ÕπΩπÂµΩ’ÕΩµµïπ–ÄòòÅÃπÖπΩπQΩùù±ïQï·—ç—•ŸïuÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÉ≤v◊Æ™4(ÄÄÄÄÄÄÄÄÄÄÄÄΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄΩQΩ’ç°Öâ±ï=¡Öç•—‰¯4(ÄÄÄÄÄÄÄÄÄÄÒQï·—%π¡’–4(ÄÄÄÄÄÄÄÄÄÄÄÅ…ïòıÌ•π¡’—IïôÙ4(ÄÄÄÄÄÄÄÄÄÄÄÅÕ—Â±îıÌÃπ•π¡’—Ù4(ÄÄÄÄÄÄÄÄÄÄÄÅ¡±Öçï°Ω±ëï»ıÏ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅ…ï¡±ÂQº4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¸ÅÄëÌ…ï¡±ÂQºπ’Õï…9Öµï˜Æ.c≤^C™ 0ÉÆ.◊™‚ ∏∏πÄ4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄËÄüÆ2O™‚≤vÉ≤zÆÇó∂Vc≤„≤jP∏∏∏ú4(ÄÄÄÄÄÄÄÄÄÄÄÅÙ4(ÄÄÄÄÄÄÄÄÄÄÄÅ¡±Öçï°Ω±ëï…Qï·—Ω±Ω»ıÌ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…ÂÙ4(ÄÄÄÄÄÄÄÄÄÄÄÅŸÖ±’îıÌçΩµµïπ—Ù4(ÄÄÄÄÄÄÄÄÄÄÄÅΩπ°ÖπùïQï·–ıÌÕï—Ωµµïπ—Ù4(ÄÄÄÄÄÄÄÄÄÄÄÅΩπM’âµ•—ë•—•πúıÌ°Öπë±ïΩµµïπ—Ù4(ÄÄÄÄÄÄÄÄÄÄÄÅ…ï—’…π-ïÂQÂ¡îÙâÕïπêà4(ÄÄÄÄÄÄÄÄÄÄÄÅïë•—Öâ±îıÏÖÕ’âµ•——•πùÙ4(ÄÄÄÄÄÄÄÄÄÄº¯4(ÄÄÄÄÄÄÄÄÄÄÒQΩ’ç°Öâ±ï=¡Öç•—‰4(ÄÄÄÄÄÄÄÄÄÄÄÅÕ—Â±îıÌmÃπÕïπë	—∏∞Ä†ÖçΩµµïπ–π—…•¥†§ÅÒÅÕ’âµ•——•πú§ÄòòÅÃπÕïπë	—π•ÕÖâ±ïëuÙ4(ÄÄÄÄÄÄÄÄÄÄÄÅΩπA…ïÕÃıÌ°Öπë±ïΩµµïπ—Ù4(ÄÄÄÄÄÄÄÄÄÄÄÅë•ÕÖâ±ïêıÏÖçΩµµïπ–π—…•¥†§ÅÒÅÕ’âµ•——•πùÙ¯4(ÄÄÄÄÄÄÄÄÄÄÄÅÌÕ’âµ•——•πúÄ¸Ä†4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒç—•Ÿ•—Â%πë•çÖ—Ω»ÅÕ•ÈîÙâÕµÖ±∞àÅçΩ±Ω»ıÌ—°ïµîπçΩ±Ω…ÃπΩπA…•µÖ…ÂÙÄº¯4(ÄÄÄÄÄÄÄÄÄÄÄÄ§ÄËÄ†4(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒQï·–ÅÕ—Â±îıÌÃπÕïπëQï·—Ù˚ÆN«ÆÜtΩQï·–¯4(ÄÄÄÄÄÄÄÄÄÄÄÄ•Ù4(ÄÄÄÄÄÄÄÄÄÄΩQΩ’ç°Öâ±ï=¡Öç•—‰¯4(ÄÄÄÄÄÄÄÄΩY•ï‹¯4(ÄÄÄÄÄÄΩ-ïÂâΩÖ…ëŸΩ•ë•πùY•ï‹¯4(ÄÄÄÄΩMÖôï…ïÖY•ï‹¯4(ÄÄ§Ï4)Ù4(4)çΩπÕ–ÅµÖ≠ïM—Â±ïÃÄÙÄ°—°ïµîËÅQ°ïµî§ÄÙ¯4(ÄÅM—Â±ïM°ïï–πç…ïÖ—î°Ï4(ÄÄÄÅçΩπ—Ö•πï»ËÅÏ4(ÄÄÄÄÄÅô±ï‡ËÄƒ∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçî∞4(ÄÄÄÅÙ∞4(ÄÄÄÅô±ï‡ËÅÏ4(ÄÄÄÄÄÅô±ï‡ËÄƒ∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ±ΩÖë•πùΩπ—Ö•πï»ËÅÏ4(ÄÄÄÄÄÅô±ï‡ËÄƒ∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅ©’Õ—•ôÂΩπ—ïπ–ËÄùçïπ—ï»ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ±•Õ—Ωπ—ïπ–ËÅÏ4(ÄÄÄÄÄÅ¡Öëë•πù	Ω——Ω¥ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—Mïç—•Ω∏ËÅÏ4(ÄÄÄÄÄÅ¡Öëë•πúËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÄÄÅâΩ…ëï…	Ω——Ωµ]•ë—†ËÄ‡∞4(ÄÄÄÄÄÅâΩ…ëï…	Ω——ΩµΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâÖç≠ù…Ω’πê∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—!ïÖëï»ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅµÖ…ù•π	Ω——Ω¥ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖŸÖ—Ö»ËÅÏ4(ÄÄÄÄÄÅ›•ë—†ËÄ–»∞4(ÄÄÄÄÄÅ°ï•ù°–ËÄ–»∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÄ»ƒ∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçï±ïŸÖ—ïê∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅ©’Õ—•ôÂΩπ—ïπ–ËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅµÖ…ù•πI•ù°–ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖŸÖ—Ö…Qï·–ËÅÏ4(ÄÄÄÄÄÅôΩπ—M•ÈîËÄ»¿∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—!ïÖëï…%πôºËÅÏ4(ÄÄÄÄÄÅô±ï‡ËÄƒ∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—UÕï»ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩë‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‹¿¿ú∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—Q•µîËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πçÖ¡—•ΩπMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…‰∞4(ÄÄÄÄÄÅµÖ…ù•πQΩ¿ËÅ—°ïµîπÕ¡Öç•πúπ·Ã∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπ	ÖëùîËÅÏ4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçï±ïŸÖ—ïê∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπ·Ã∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’ÃπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπ	ÖëùïQï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πΩŸï…±•πî∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄúÿ¿¿ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅôΩ±±Ω›	—∏ËÅÏ4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπ·Ã∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’Ãπµê∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅôΩ±±Ω›	—πç—•ŸîËÅÏ4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçï±ïŸÖ—ïê∞4(ÄÄÄÅÙ∞4(ÄÄÄÅôΩ±±Ω›	—πQï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πçÖ¡—•ΩπMµÖ±∞∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‹¿¿ú∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπΩπA…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅôΩ±±Ω›	—πQï·—ç—•ŸîËÅÏ4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—Q•—±îËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰π†»∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‡¿¿ú∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÄÄÅµÖ…ù•π	Ω——Ω¥ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—Qï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩë‰∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÄÄÅµÖ…ù•π	Ω——Ω¥ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡Ω±±Mïç—•Ω∏ËÅÏ4(ÄÄÄÄÄÅµÖ…ù•πQΩ¿ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅùÖ¿ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡Ω±±=¡—•Ω∏ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâÖç≠ù…Ω’πê∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’Ãπµê∞4(ÄÄÄÄÄÅ°ï•ù°–ËÄ––∞4(ÄÄÄÄÄÅΩŸï…ô±Ω‹ËÄù°•ëëï∏ú∞4(ÄÄÄÄÄÅâΩ…ëï…]•ë—†ËÄƒ∏‘∞4(ÄÄÄÄÄÅâΩ…ëï…Ω±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâΩ…ëï»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡Ω±±•±∞ËÅÏ4(ÄÄÄÄÄÅ¡ΩÕ•—•Ω∏ËÄùÖâÕΩ±’—îú∞4(ÄÄÄÄÄÅ±ïô–ËÄ¿∞4(ÄÄÄÄÄÅ—Ω¿ËÄ¿∞4(ÄÄÄÄÄÅâΩ——Ω¥ËÄ¿∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕïçΩπëÖ…‰∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’Ãπµê∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡Ω±±Qï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅô±ï‡ËÄƒ∞4(ÄÄÄÄÄÅÈ%πëï‡ËÄƒ∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡Ω±±Aç–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‹¿¿ú∞4(ÄÄÄÄÄÅ¡Öëë•πùI•ù°–ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅÈ%πëï‡ËÄƒ∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡Ω±±QΩ—Ö∞ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πçÖ¡—•Ω∏∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ•µÖùï1•Õ–ËÅÏ4(ÄÄÄÄÄÅµÖ…ù•π	Ω——Ω¥ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—%µÖùîËÅÏ4(ÄÄÄÄÄÅ›•ë—†ËÅ•µïπÕ•ΩπÃπùï–†ù›•πëΩ‹ú§π›•ë—†Ä¥ÄÃ»∞4(ÄÄÄÄÄÅ°ï•ù°–ËÄ»‘¿∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’Ãπµê∞4(ÄÄÄÄÄÅµÖ…ù•πI•ù°–ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçï±ïŸÖ—ïê∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ¡ΩÕ—ç—•ΩπÃËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅùÖ¿ËÅ—°ïµîπÕ¡Öç•πúπ±ú∞4(ÄÄÄÄÄÅ¡Öëë•πùQΩ¿ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅâΩ…ëï…QΩ¡]•ë—†ËÄƒ∞4(ÄÄÄÄÄÅâΩ…ëï…QΩ¡Ω±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâΩ…ëï»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖç—•Ωπ	—∏ËÅÌÙ∞4(ÄÄÄÅÖç—•ΩπIΩ‹ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅùÖ¿ËÅ—°ïµîπÕ¡Öç•πúπ·Ã∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖç—•ΩπQï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‘¿¿ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖç—•Ωπç—•ŸîËÅÏ4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπï……Ω»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—Õ!ïÖëï»ËÅÏ4(ÄÄÄÄÄÅµÖ…ù•πQΩ¿ËÅ—°ïµîπÕ¡Öç•πúπ±ú∞4(ÄÄÄÄÄÅ¡Öëë•πùQΩ¿ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—ÕQ•—±îËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩë‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‹¿¿ú∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—%—ï¥ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅâΩ…ëï…	Ω——Ωµ]•ë—†ËÄƒ∞4(ÄÄÄÄÄÅâΩ…ëï…	Ω——ΩµΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâΩ…ëï»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—ŸÖ—Ö»ËÅÏ4(ÄÄÄÄÄÅ›•ë—†ËÄÃ–∞4(ÄÄÄÄÄÅ°ï•ù°–ËÄÃ–∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÄƒ‹∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçï±ïŸÖ—ïê∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅ©’Õ—•ôÂΩπ—ïπ–ËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅµÖ…ù•πI•ù°–ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—ŸÖ—Ö…Qï·–ËÅÏ4(ÄÄÄÄÄÅôΩπ—M•ÈîËÄƒ‘∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—Ωπ—ïπ–ËÅÏ4(ÄÄÄÄÄÅô±ï‡ËÄƒ∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—!ïÖëï»ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅùÖ¿ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÄÄÅµÖ…ù•π	Ω——Ω¥ËÅ—°ïµîπÕ¡Öç•πúπ·Ã∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—UÕï»ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πçÖ¡—•Ω∏∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‹¿¿ú∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—Q•µîËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πΩŸï…±•πî∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—Qï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—ç—•ΩπÃËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅùÖ¿ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÄÄÅµÖ…ù•πQΩ¿ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—ç—•Ω∏ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πçÖ¡—•ΩπMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‘¿¿ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—ç—•Ωπç—•ŸîËÅÏ4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπï……Ω»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±Â	—∏ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰Ä¨Äúƒ‘ú∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÄƒ¿∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÄ–∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÄƒ»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±Â	—πQï·–ËÅÏ4(ÄÄÄÄÄÅôΩπ—M•ÈîËÄƒ»∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄúÿ¿¿ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±Â%—ï¥ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÄÄÅ¡Öëë•πù1ïô–ËÄ‘ÿ∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçï±ïŸÖ—ïê∞4(ÄÄÄÄÄÅâΩ…ëï…	Ω——Ωµ]•ë—†ËÄƒ∞4(ÄÄÄÄÄÅâΩ…ëï…	Ω——ΩµΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâΩ…ëï»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±ÂŸÖ—Ö»ËÅÏ4(ÄÄÄÄÄÅ›•ë—†ËÄ»‡∞4(ÄÄÄÄÄÅ°ï•ù°–ËÄ»‡∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÄƒ–∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕïçΩπëÖ…‰∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅ©’Õ—•ôÂΩπ—ïπ–ËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅµÖ…ù•πI•ù°–ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±ÂŸÖ—Ö…Qï·–ËÅÏ4(ÄÄÄÄÄÅôΩπ—M•ÈîËÄƒ»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅïµ¡—ÂΩµµïπ—ÃËÅÏ4(ÄÄÄÄÄÅ¡Öëë•πúËÅ—°ïµîπÕ¡Öç•πùlú…·∞ùt∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅïµ¡—ÂQï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±Â%πë•çÖ—Ω»ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅ©’Õ—•ôÂΩπ—ïπ–ËÄùÕ¡Öçîµâï—›ïï∏ú∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕïçΩπëÖ…‰∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±Â%πë•çÖ—Ω…Qï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πçÖ¡—•Ω∏∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄúÿ¿¿ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ…ï¡±ÂÖπçï∞ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂ1Ö…ùî∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—MïçΩπëÖ…‰∞4(ÄÄÄÄÄÅ¡Öëë•πúËÅ—°ïµîπÕ¡Öç•πúπ·Ã∞4(ÄÄÄÅÙ∞4(ÄÄÄÅçΩµµïπ—%π¡’–ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπµê∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÄÄÅâΩ…ëï…QΩ¡]•ë—†ËÄƒ∞4(ÄÄÄÄÄÅâΩ…ëï…QΩ¡Ω±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâΩ…ëï»∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕ’…ôÖçî∞4(ÄÄÄÄÄÅùÖ¿ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπQΩùù±ï	—∏ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅùÖ¿ËÄÃ∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπ·Ã∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’Ãπ¡•±∞∞4(ÄÄÄÄÄÅâΩ…ëï…]•ë—†ËÄƒ∞4(ÄÄÄÄÄÅâΩ…ëï…Ω±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâΩ…ëï»∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπQΩùù±ï	—πç—•ŸîËÅÏ4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕïçΩπëÖ…‰∞4(ÄÄÄÄÄÅâΩ…ëï…Ω±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπQΩùù±ïQï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πΩŸï…±•πî∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄúÿ¿¿ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπQΩùù±ïQï·—ç—•ŸîËÅÏ4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπ%πë•çÖ—Ω»ËÅÏ4(ÄÄÄÄÄÅô±ï·•…ïç—•Ω∏ËÄù…Ω‹ú∞4(ÄÄÄÄÄÅÖ±•ùπ%—ïµÃËÄùçïπ—ï»ú∞4(ÄÄÄÄÄÅ©’Õ—•ôÂΩπ—ïπ–ËÄùÕ¡Öçîµâï—›ïï∏ú∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπÕïçΩπëÖ…‰∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÖπΩπ%πë•çÖ—Ω…Qï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πçÖ¡—•Ω∏∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄúÿ¿¿ú∞4(ÄÄÄÅÙ∞4(ÄÄÄÅ•π¡’–ËÅÏ4(ÄÄÄÄÄÅô±ï‡ËÄƒ∞4(ÄÄÄÄÄÅ°ï•ù°–ËÄ–»∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπâÖç≠ù…Ω’πê∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’Ãπ¡•±∞∞4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπâÖÕî∞4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂMµÖ±∞∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—A…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÕïπë	—∏ËÅÏ4(ÄÄÄÄÄÅ¡Öëë•πù!Ω…•ÈΩπ—Ö∞ËÅ—°ïµîπÕ¡Öç•πúπ±ú∞4(ÄÄÄÄÄÅ¡Öëë•πùYï…—•çÖ∞ËÅ—°ïµîπÕ¡Öç•πúπÕ¥∞4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ¡…•µÖ…‰∞4(ÄÄÄÄÄÅâΩ…ëï…IÖë•’ÃËÅ—°ïµîπ…Öë•’Ãπ¡•±∞∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÕïπë	—π•ÕÖâ±ïêËÅÏ4(ÄÄÄÄÄÅâÖç≠ù…Ω’πëΩ±Ω»ËÅ—°ïµîπçΩ±Ω…Ãπ—ï·—Qï…—•Ö…‰∞4(ÄÄÄÅÙ∞4(ÄÄÄÅÕïπëQï·–ËÅÏ4(ÄÄÄÄÄÄ∏∏π—°ïµîπ—Â¡Ωù…Ö¡°‰πâΩëÂMµÖ±∞∞4(ÄÄÄÄÄÅôΩπ—]ï•ù°–ËÄú‹¿¿ú∞4(ÄÄÄÄÄÅçΩ±Ω»ËÅ—°ïµîπçΩ±Ω…ÃπΩπA…•µÖ…‰∞4(ÄÄÄÅÙ∞4(ÄÅÙ§Ï4(
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
+        <FlatList
+          ref={flatListRef}
+          data={post.comments}
+          keyboardShouldPersistTaps="handled"
+          keyExtractor={item => item.id}
+          ListHeaderComponent={() => (
+            <View style={s.postSection}>
+              <View style={s.postHeader}>
+                <View style={s.avatar}>
+                  <Text style={s.avatarText}>{post.avatar}</Text>
+                </View>
+                <View style={s.postHeaderInfo}>
+                  <Text style={s.postUser}>{post.user}</Text>
+                  <Text style={s.postTime}>{post.time}</Text>
+                </View>
+                {post.isAnonymous ? (
+                  <View style={s.anonBadge}>
+                    <Text style={s.anonBadgeText}>ÏùµÎ™Ö</Text>
+                  </View>
+                ) : post.authorAgeGroup ? (
+                  <AgeBadge ageGroup={post.authorAgeGroup} />
+                ) : null}
+                {!post.isAnonymous &&
+                  state.uid &&
+                  post.userId &&
+                  post.userId !== state.uid && (
+                    <TouchableOpacity
+                      style={[
+                        s.followBtn,
+                        isFollowingAuthor && s.followBtnActive,
+                      ]}
+                      onPress={handleToggleFollow}
+                      disabled={followLoading}>
+                      {followLoading ? (
+                        <ActivityIndicator size="small" color={theme.colors.primary} />
+                      ) : (
+                        <Text
+                          style={[
+                            s.followBtnText,
+                            isFollowingAuthor && s.followBtnTextActive,
+                          ]}>
+                          {isFollowingAuthor ? 'ÌåîÎ°úÏûâ' : 'ÌåîÎ°úÏö∞'}
+                        </Text>
+                      )}
+                    </TouchableOpacity>
+                  )}
+              </View>
+
+              {post.title ? (
+                <Text style={s.postTitle}>{post.title}</Text>
+              ) : null}
+              <Text style={s.postText}>{post.text}</Text>
+
+              {post.poll && post.poll.options.length >= 2 && (
+                <View style={s.pollSection}>
+                  {post.poll.options.map((opt, idx) => {
+                    const total = post.poll!.totalVotes || 0;
+                    const count = post.poll!.votes?.[String(idx)] || 0;
+                    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                    const myVote = state.uid ? post.poll!.votedBy?.[state.uid] : undefined;
+                    const hasVoted = myVote !== undefined;
+                    const isMyChoice = myVote === idx;
+
+                    return (
+                      <TouchableOpacity
+                        key={idx}
+                        style={[
+                          s.pollOption,
+                          isMyChoice && {borderColor: theme.colors.primary},
+                        ]}
+                        disabled={hasVoted}
+                        onPress={async () => {
+                          if (!state.uid) return;
+                          await postService.votePoll(post.id, state.uid, idx);
+                          const updated = await postService.fetchPostById(post.id);
+                          if (updated) {
+                            dispatch({type: 'SET_POSTS', posts: state.posts.map(p => p.id === post.id ? {...p, poll: updated.poll} : p)});
+                          }
+                        }}
+                        activeOpacity={hasVoted ? 1 : 0.7}>
+                        {hasVoted && (
+                          <View style={[s.pollFill, {width: `${pct}%`} as any]} />
+                        )}
+                        <Text style={[s.pollText, isMyChoice && {fontWeight: '700', color: theme.colors.primary}]}>
+                          {opt}
+                        </Text>
+                        {hasVoted && (
+                          <Text style={s.pollPct}>{pct}%</Text>
+                        )}
+                      </TouchableOpacity>
+                    );
+                  })}
+                  <Text style={s.pollTotal}>{post.poll.totalVotes || 0}Î™Ö Ï∞∏Ïó¨</Text>
+                </View>
+              )}
+
+              {post.images && post.images.length > 0 && (
+                <FlatList
+                  horizontal
+                  data={post.images}
+                  keyExtractor={(_, idx) => `img_${idx}`}
+                  showsHorizontalScrollIndicator={false}
+                  renderItem={({item: imgUri}) => (
+                    <Image
+                      source={{uri: imgUri}}
+                      style={s.postImage}
+                      resizeMode="cover"
+                    />
+                  )}
+                  style={s.imageList}
+                />
+              )}
+
+              <View style={s.postActions}>
+                <TouchableOpacity
+                  style={s.actionBtn}
+                  onPress={handleToggleLike}>
+                  <View style={s.actionRow}>
+                    <Icon name={post.liked ? 'heart' : 'heart-outline'} size={18} color={post.liked ? theme.colors.error : theme.colors.textTertiary} />
+                    <Text style={[s.actionText, post.liked && s.actionActive]}>{post.likes}</Text>
+                  </View>
+                </TouchableOpacity>
+                <View style={s.actionBtn}>
+                  <View style={s.actionRow}>
+                    <Icon name="chatbubble-outline" size={18} color={theme.colors.textTertiary} />
+                    <Text style={s.actionText}>{post.comments.length}</Text>
+                  </View>
+                </View>
+                <TouchableOpacity
+                  style={s.actionBtn}
+                  onPress={handleToggleSave}>
+                  <View style={s.actionRow}>
+                    <Icon name={post.saved ? 'bookmark' : 'bookmark-outline'} size={18} color={post.saved ? theme.colors.accent : theme.colors.textTertiary} />
+                    <Text style={[s.actionText, post.saved && {color: theme.colors.accent}]}>{post.saved ? 'Ï†ÄÏû•Îê®' : 'Ï†ÄÏû•'}</Text>
+                  </View>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={s.actionBtn}
+                  onPress={handleShare}>
+                  <View style={s.actionRow}>
+                    <Icon name="share-outline" size={18} color={theme.colors.textTertiary} />
+                    <Text style={s.actionText}>Í≥µÏú†</Text>
+                  </View>
+                </TouchableOpacity>
+              </View>
+
+              <View style={s.commentsHeader}>
+                <Text style={s.commentsTitle}>
+                  ÎåìÍ∏Ä {post.comments.length}
+                </Text>
+                {loadingComments && (
+                  <ActivityIndicator
+                    size="small"
+                    color={theme.colors.primary}
+                    style={{marginLeft: theme.spacing.sm}}
+                  />
+                )}
+              </View>
+            </View>
+          )}
+          renderItem={({item}) => {
+            if (item.userId && state.blockedUsers.includes(item.userId)) return null;
+            const filteredReplies = item.replies.filter(
+              r => !(r.userId && state.blockedUsers.includes(r.userId)),
+            );
+            return (
+              <View>
+                <View style={s.commentItem}>
+                  <View style={s.commentAvatar}>
+                    <Text style={s.commentAvatarText}>{item.avatar}</Text>
+                  </View>
+                  <View style={s.commentContent}>
+                    <View style={s.commentHeader}>
+                      <Text style={s.commentUser}>{item.user}</Text>
+                      {item.isAnonymous && (
+                        <View style={s.anonBadge}>
+                          <Text style={s.anonBadgeText}>ÏùµÎ™Ö</Text>
+                        </View>
+                      )}
+                      <Text style={s.commentTime}>{item.time}</Text>
+                    </View>
+                    <Text style={s.commentText}>{item.text}</Text>
+                    <View style={s.commentActions}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          dispatch({
+                            type: 'TOGGLE_COMMENT_LIKE',
+                            postId,
+                            commentId: item.id,
+                          })
+                        }>
+                        <View style={s.actionRow}>
+                          <Icon name={item.liked ? 'heart' : 'heart-outline'} size={14} color={item.liked ? theme.colors.error : theme.colors.textSecondary} />
+                          <Text style={[s.commentAction, item.liked && s.commentActionActive]}>{item.likes}</Text>
+                        </View>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={s.replyBtn}
+                        onPress={() =>
+                          setReplyTo({commentId: item.id, userName: item.user})
+                        }
+                        hitSlop={{top: 8, bottom: 8, left: 8, right: 8}}>
+                        <Icon name="arrow-undo-outline" size={13} color={theme.colors.primary} />
+                        <Text style={s.replyBtnText}> ÎãµÍ∏Ä Îã¨Í∏∞</Text>
+                      </TouchableOpacity>
+                      {item.userId && item.userId === state.uid && (
+                        <TouchableOpacity
+                          style={s.replyBtn}
+                          onPress={() => handleDeleteComment(item.id)}
+                          hitSlop={{top: 8, bottom: 8, left: 8, right: 8}}>
+                          <Icon name="trash-outline" size={13} color={theme.colors.error} />
+                          <Text style={[s.replyBtnText, {color: theme.colors.error}]}> ÏÇ≠Ï†ú</Text>
+                        </TouchableOpacity>
+                      )}
+                    </View>
+                  </View>
+                </View>
+                {/* Replies */}
+                {filteredReplies.map(reply => (
+                  <View key={reply.id} style={s.replyItem}>
+                    <View style={s.replyAvatar}>
+                      <Text style={s.replyAvatarText}>{reply.avatar}</Text>
+                    </View>
+                    <View style={s.commentContent}>
+                      <View style={s.commentHeader}>
+                        <Text style={s.commentUser}>{reply.user}</Text>
+                        {reply.isAnonymous && (
+                          <View style={s.anonBadge}>
+                            <Text style={s.anonBadgeText}>ÏùµÎ™Ö</Text>
+                          </View>
+                        )}
+                        <Text style={s.commentTime}>{reply.time}</Text>
+                      </View>
+                      <Text style={s.commentText}>{reply.text}</Text>
+                      <View style={s.commentActions}>
+                        <TouchableOpacity
+                          style={s.replyBtn}
+                          onPress={() =>
+                            setReplyTo({commentId: item.id, userName: reply.user})
+                          }
+                          hitSlop={{top: 8, bottom: 8, left: 8, right: 8}}>
+                          <Icon name="arrow-undo-outline" size={13} color={theme.colors.primary} />
+                          <Text style={s.replyBtnText}> ÎãµÍ∏Ä Îã¨Í∏∞</Text>
+                        </TouchableOpacity>
+                        {reply.userId && reply.userId === state.uid && (
+                          <TouchableOpacity
+                            style={s.replyBtn}
+                            onPress={() => handleDeleteReply(item.id, reply.id)}
+                            hitSlop={{top: 8, bottom: 8, left: 8, right: 8}}>
+                            <Icon name="trash-outline" size={13} color={theme.colors.error} />
+                            <Text style={[s.replyBtnText, {color: theme.colors.error}]}> ÏÇ≠Ï†ú</Text>
+                          </TouchableOpacity>
+                        )}
+                      </View>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            );
+          }}
+          ListEmptyComponent={
+            loadingComments ? null : (
+              <View style={s.emptyComments}>
+                <Text style={s.emptyText}>
+                  ÏïÑÏßÅ ÎåìÍ∏ÄÏù¥ ÏóÜÏäµÎãàÎã§. Ï≤´ ÎåìÍ∏ÄÏùÑ Îã¨ÏïÑÎ≥¥ÏÑ∏Ïöî!
+                </Text>
+              </View>
+            )
+          }
+          contentContainerStyle={s.listContent}
+          showsVerticalScrollIndicator={false}
+        />
+
+        {/* Reply indicator */}
+        {replyTo && (
+          <View style={s.replyIndicator}>
+            <Text style={s.replyIndicatorText}>
+              {replyTo.userName}ÎãòÏóêÍ≤å ÎãµÍ∏Ä ÏûëÏÑ± Ï§ë
+            </Text>
+            <TouchableOpacity onPress={() => setReplyTo(null)}>
+              <Icon name="close" size={16} color={theme.colors.textSecondary} />
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {/* Anonymous indicator */}
+        {isAnonymousComment && (
+          <View style={s.anonIndicator}>
+            <Text style={s.anonIndicatorText}>ÏùµÎ™ÖÏúºÎ°ú ÏûëÏÑ±Îê©ÎãàÎã§</Text>
+            <TouchableOpacity onPress={() => setIsAnonymousComment(false)}>
+              <Icon name="close" size={16} color={theme.colors.textSecondary} />
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {/* Comment Input */}
+        <View style={s.commentInput}>
+          <TouchableOpacity
+            style={[s.anonToggleBtn, isAnonymousComment && s.anonToggleBtnActive]}
+            onPress={() => setIsAnonymousComment(prev => !prev)}
+            activeOpacity={0.7}>
+            <Icon
+              name={isAnonymousComment ? 'eye-off' : 'eye-off-outline'}
+              size={14}
+              color={isAnonymousComment ? theme.colors.primary : theme.colors.textTertiary}
+            />
+            <Text style={[s.anonToggleText, isAnonymousComment && s.anonToggleTextActive]}>
+              ÏùµÎ™Ö
+            </Text>
+          </TouchableOpacity>
+          <TextInput
+            ref={inputRef}
+            style={s.input}
+            placeholder={
+              replyTo
+                ? `${replyTo.userName}ÎãòÏóêÍ≤å ÎãµÍ∏Ä...`
+                : 'ÎåìÍ∏ÄÏùÑ ÏûÖÎ†•ÌïòÏÑ∏Ïöî...'
+            }
+            placeholderTextColor={theme.colors.textTertiary}
+            value={comment}
+            onChangeText={setComment}
+            onSubmitEditing={handleComment}
+            returnKeyType="send"
+            editable={!submitting}
+          />
+          <TouchableOpacity
+            style={[s.sendBtn, (!comment.trim() || submitting) && s.sendBtnDisabled]}
+            onPress={handleComment}
+            disabled={!comment.trim() || submitting}>
+            {submitting ? (
+              <ActivityIndicator size="small" color={theme.colors.onPrimary} />
+            ) : (
+              <Text style={s.sendText}>Îì±Î°ù</Text>
+            )}
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const makeStyles = (theme: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.colors.surface,
+    },
+    flex: {
+      flex: 1,
+    },
+    loadingContainer: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    listContent: {
+      paddingBottom: theme.spacing.sm,
+    },
+    postSection: {
+      padding: theme.spacing.base,
+      borderBottomWidth: 8,
+      borderBottomColor: theme.colors.background,
+    },
+    postHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: theme.spacing.md,
+    },
+    avatar: {
+      width: 42,
+      height: 42,
+      borderRadius: 21,
+      backgroundColor: theme.colors.surfaceElevated,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginRight: theme.spacing.md,
+    },
+    avatarText: {
+      fontSize: 20,
+    },
+    postHeaderInfo: {
+      flex: 1,
+    },
+    postUser: {
+      ...theme.typography.body,
+      fontWeight: '700',
+      color: theme.colors.textPrimary,
+    },
+    postTime: {
+      ...theme.typography.captionSmall,
+      color: theme.colors.textTertiary,
+      marginTop: theme.spacing.xs,
+    },
+    anonBadge: {
+      backgroundColor: theme.colors.surfaceElevated,
+      paddingHorizontal: theme.spacing.sm,
+      paddingVertical: theme.spacing.xs,
+      borderRadius: theme.radius.sm,
+    },
+    anonBadgeText: {
+      ...theme.typography.overline,
+      color: theme.colors.textSecondary,
+      fontWeight: '600',
+    },
+    followBtn: {
+      paddingHorizontal: theme.spacing.md,
+      paddingVertical: theme.spacing.xs,
+      borderRadius: theme.radius.md,
+      backgroundColor: theme.colors.primary,
+    },
+    followBtnActive: {
+      backgroundColor: theme.colors.surfaceElevated,
+    },
+    followBtnText: {
+      ...theme.typography.captionSmall,
+      fontWeight: '700',
+      color: theme.colors.onPrimary,
+    },
+    followBtnTextActive: {
+      color: theme.colors.textSecondary,
+    },
+    postTitle: {
+      ...theme.typography.h2,
+      fontWeight: '800',
+      color: theme.colors.textPrimary,
+      marginBottom: theme.spacing.sm,
+    },
+    postText: {
+      ...theme.typography.body,
+      color: theme.colors.textPrimary,
+      marginBottom: theme.spacing.base,
+    },
+    pollSection: {
+      marginTop: theme.spacing.md,
+      gap: theme.spacing.sm,
+    },
+    pollOption: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: theme.colors.background,
+      borderRadius: theme.radius.md,
+      height: 44,
+      overflow: 'hidden',
+      borderWidth: 1.5,
+      borderColor: theme.colors.border,
+    },
+    pollFill: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      bottom: 0,
+      backgroundColor: theme.colors.secondary,
+      borderRadius: theme.radius.md,
+    },
+    pollText: {
+      ...theme.typography.bodySmall,
+      color: theme.colors.textPrimary,
+      paddingHorizontal: theme.spacing.md,
+      flex: 1,
+      zIndex: 1,
+    },
+    pollPct: {
+      ...theme.typography.bodySmall,
+      color: theme.colors.textSecondary,
+      fontWeight: '700',
+      paddingRight: theme.spacing.md,
+      zIndex: 1,
+    },
+    pollTotal: {
+      ...theme.typography.caption,
+      color: theme.colors.textTertiary,
+    },
+    imageList: {
+      marginBottom: theme.spacing.base,
+    },
+    postImage: {
+      width: Dimensions.get('window').width - 32,
+      height: 250,
+      borderRadius: theme.radius.md,
+      marginRight: theme.spacing.sm,
+      backgroundColor: theme.colors.surfaceElevated,
+    },
+    postActions: {
+      flexDirection: 'row',
+      gap: theme.spacing.lg,
+      paddingTop: theme.spacing.md,
+      borderTopWidth: 1,
+      borderTopColor: theme.colors.border,
+    },
+    actionBtn: {},
+    actionRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing.xs,
+    },
+    actionText: {
+      ...theme.typography.bodySmall,
+      color: theme.colors.textSecondary,
+      fontWeight: '500',
+    },
+    actionActive: {
+      color: theme.colors.error,
+    },
+    commentsHeader: {
+      marginTop: theme.spacing.lg,
+      paddingTop: theme.spacing.md,
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    commentsTitle: {
+      ...theme.typography.body,
+      fontWeight: '700',
+      color: theme.colors.textPrimary,
+    },
+    commentItem: {
+      flexDirection: 'row',
+      paddingHorizontal: theme.spacing.base,
+      paddingVertical: theme.spacing.md,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.border,
+    },
+    commentAvatar: {
+      width: 34,
+      height: 34,
+      borderRadius: 17,
+      backgroundColor: theme.colors.surfaceElevated,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginRight: theme.spacing.sm,
+    },
+    commentAvatarText: {
+      fontSize: 15,
+    },
+    commentContent: {
+      flex: 1,
+    },
+    commentHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing.sm,
+      marginBottom: theme.spacing.xs,
+    },
+    commentUser: {
+      ...theme.typography.caption,
+      fontWeight: '700',
+      color: theme.colors.textPrimary,
+    },
+    commentTime: {
+      ...theme.typography.overline,
+      color: theme.colors.textTertiary,
+    },
+    commentText: {
+      ...theme.typography.bodySmall,
+      color: theme.colors.textPrimary,
+    },
+    commentActions: {
+      flexDirection: 'row',
+      gap: theme.spacing.base,
+      marginTop: theme.spacing.sm,
+    },
+    commentAction: {
+      ...theme.typography.captionSmall,
+      color: theme.colors.textSecondary,
+      fontWeight: '500',
+    },
+    commentActionActive: {
+      color: theme.colors.error,
+    },
+    replyBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: theme.colors.primary + '15',
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      borderRadius: 12,
+    },
+    replyBtnText: {
+      fontSize: 12,
+      color: theme.colors.primary,
+      fontWeight: '600',
+    },
+    replyItem: {
+      flexDirection: 'row',
+      paddingHorizontal: theme.spacing.base,
+      paddingVertical: theme.spacing.sm,
+      paddingLeft: 56,
+      backgroundColor: theme.colors.surfaceElevated,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.border,
+    },
+    replyAvatar: {
+      width: 28,
+      height: 28,
+      borderRadius: 14,
+      backgroundColor: theme.colors.secondary,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginRight: theme.spacing.sm,
+    },
+    replyAvatarText: {
+      fontSize: 12,
+    },
+    emptyComments: {
+      padding: theme.spacing['2xl'],
+      alignItems: 'center',
+    },
+    emptyText: {
+      ...theme.typography.bodySmall,
+      color: theme.colors.textTertiary,
+    },
+    replyIndicator: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: theme.colors.secondary,
+      paddingHorizontal: theme.spacing.base,
+      paddingVertical: theme.spacing.sm,
+    },
+    replyIndicatorText: {
+      ...theme.typography.caption,
+      color: theme.colors.primary,
+      fontWeight: '600',
+    },
+    replyCancel: {
+      ...theme.typography.bodyLarge,
+      color: theme.colors.textSecondary,
+      padding: theme.spacing.xs,
+    },
+    commentInput: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: theme.spacing.md,
+      paddingVertical: theme.spacing.sm,
+      borderTopWidth: 1,
+      borderTopColor: theme.colors.border,
+      backgroundColor: theme.colors.surface,
+      gap: theme.spacing.sm,
+    },
+    anonToggleBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 3,
+      paddingHorizontal: theme.spacing.sm,
+      paddingVertical: theme.spacing.xs,
+      borderRadius: theme.radius.pill,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+    },
+    anonToggleBtnActive: {
+      backgroundColor: theme.colors.secondary,
+      borderColor: theme.colors.primary,
+    },
+    anonToggleText: {
+      ...theme.typography.overline,
+      color: theme.colors.textTertiary,
+      fontWeight: '600',
+    },
+    anonToggleTextActive: {
+      color: theme.colors.primary,
+    },
+    anonIndicator: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: theme.colors.secondary,
+      paddingHorizontal: theme.spacing.base,
+      paddingVertical: theme.spacing.sm,
+    },
+    anonIndicatorText: {
+      ...theme.typography.caption,
+      color: theme.colors.primary,
+      fontWeight: '600',
+    },
+    input: {
+      flex: 1,
+      height: 42,
+      backgroundColor: theme.colors.background,
+      borderRadius: theme.radius.pill,
+      paddingHorizontal: theme.spacing.base,
+      ...theme.typography.bodySmall,
+      color: theme.colors.textPrimary,
+    },
+    sendBtn: {
+      paddingHorizontal: theme.spacing.lg,
+      paddingVertical: theme.spacing.sm,
+      backgroundColor: theme.colors.primary,
+      borderRadius: theme.radius.pill,
+    },
+    sendBtnDisabled: {
+      backgroundColor: theme.colors.textTertiary,
+    },
+    sendText: {
+      ...theme.typography.bodySmall,
+      fontWeight: '700',
+      color: theme.colors.onPrimary,
+    },
+  });

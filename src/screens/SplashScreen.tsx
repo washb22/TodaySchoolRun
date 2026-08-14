@@ -108,13 +108,13 @@ export default function SplashScreen({navigation}: SplashScreenProps) {
           {opacity: fadeAnim, transform: [{scale: scaleAnim}]},
         ]}>
         <View style={s.logoCircle}>
-          <Text style={s.logo}>👨‍👧‍👦</Text>
+          <Text style={s.logo}>🎒</Text>
         </View>
         <Text style={s.title}>오늘도등원</Text>
         <Text style={s.subtitle}>매일 등원을 가볍게</Text>
       </Animated.View>
       <Animated.Text style={[s.footer, {opacity: fadeAnim, bottom: Math.max(40, insets.bottom + 16)}]}>
-        Dad Community
+        TODAY SCHOOL RUN
       </Animated.Text>
 
       <Modal visible={updateRequired} transparent animationType="fade">

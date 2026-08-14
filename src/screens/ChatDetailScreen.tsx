@@ -70,7 +70,7 @@ export default function ChatDetailScreen({route, navigation}: ChatDetailScreenPr
   }, [chatRoomId, chatRoom, state.uid, dispatch]);
 
   const chatUser = chatRoom?.user || '채팅';
-  const chatAvatar = chatRoom?.avatar || '🧔';
+  const chatAvatar = chatRoom?.avatar || '👩';
 
   const handleSend = async () => {
     if (!text.trim() || sending || !state.uid) return;

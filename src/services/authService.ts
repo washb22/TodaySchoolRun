@@ -76,7 +76,7 @@ async function ensureUserProfile(user: any, displayName?: string) {
       uid: user.uid,
       email: user.email || '',
       nickname: displayName || user.displayName || `엄마${Math.floor(Math.random() * 10000)}`,
-      avatar: '🧔',
+      avatar: '👩',
       bio: '',
       postCount: 0,
       likeCount: 0,
@@ -116,7 +116,7 @@ export async function getUserProfile(uid: string): Promise<UserProfile | null> {
   const data = doc.data() as Record<string, any>;
   return {
     nickname: data.nickname || '',
-    avatar: data.avatar || '🧔',
+    avatar: data.avatar || '👩',
     bio: data.bio || '',
     postCount: data.postCount || 0,
     likeCount: data.likeCount || 0,

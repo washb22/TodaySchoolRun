@@ -102,7 +102,7 @@ export default function LoginScreen({navigation}: LoginScreenProps) {
     <SafeAreaView style={s.container}>
       <View style={s.topSection}>
         <View style={s.logoCircle}>
-          <Text style={s.logo}>👨‍👧‍👦</Text>
+          <Text style={s.logo}>🎒</Text>
         </View>
         <Text style={s.title}>오늘도등원</Text>
         <Text style={s.subtitle}>매일 등원생활에 필요한 이야기</Text>
@@ -128,13 +128,6 @@ export default function LoginScreen({navigation}: LoginScreenProps) {
           activeOpacity={0.8}>
           <Text style={s.googleG}>G</Text>
           <Text style={s.googleBtnText}>Google로 시작하기</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={s.browseBtn}
-          onPress={() => navigation.replace('Main')}
-          activeOpacity={0.8}>
-          <Text style={s.browseBtnText}>둘러보기</Text>
         </TouchableOpacity>
 
         <Text style={s.footerText}>
@@ -232,20 +225,6 @@ const makeStyles = (theme: Theme) =>
       ...theme.typography.body,
       fontWeight: '700',
       color: theme.colors.textPrimary,
-    },
-    browseBtn: {
-      height: 52,
-      borderRadius: theme.radius.pill,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'transparent',
-      borderWidth: 1.5,
-      borderColor: theme.colors.border,
-    },
-    browseBtnText: {
-      ...theme.typography.body,
-      fontWeight: '600',
-      color: theme.colors.textSecondary,
     },
     footerText: {
       textAlign: 'center',
