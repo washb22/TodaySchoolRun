@@ -1,0 +1,78 @@
+{
+  "project_info": {
+    "project_number": "868174848530",
+    "project_id": "dadcommunity-ae202",
+    "storage_bucket": "dadcommunity-ae202.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:868174848530:android:82aded7092c80dc66ceecb",
+        "android_client_info": {
+          "package_name": "com.dadcommunity"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "868174848530-1l25g03j50s1b3qa100ng9lvtceilfl5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dadcommunity",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "868174848530-i823amof5sj83pefkhv039c3iil7is6t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dadcommunity",
+            "certificate_hash": "b3a192ca3022306354570400e65bf94c5eb26975"
+          }
+        },
+        {
+          "client_id": "868174848530-m24b2cfv73buc0rrdf4hj567b1id8dol.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dadcommunity",
+            "certificate_hash": "adc3e33a76a56c94e86e4a4fa5dc848a1e15e512"
+          }
+        },
+        {
+          "client_id": "868174848530-tv83ns6ho02ql10nalc1b6jb9ogocoi9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dadcommunity",
+            "certificate_hash": "ae89ec1909243f3a5367753b8828f568ac771ef2"
+          }
+        },
+        {
+          "client_id": "868174848530-b890uhuijabs3oaosnb41r4bkotq92os.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4uTnkqVhNURr148uZUrUqgbcN5kUkK2w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "868174848530-b890uhuijabs3oaosnb41r4bkotq92os.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "868174848530-1c9k3mvr0bfclcvagrkf61dsd15l1c5j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dadcommunity"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

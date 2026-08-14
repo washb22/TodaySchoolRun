@@ -1,0 +1,241 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		77DF439F70BAED55BE0B1E56 /* Pods_DadCommunity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B6AA4CA96C561F6627FD669 /* Pods_DadCommunity.framework */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		B50B9D9DB93A6AC0452C7864 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		CB2ABF42F627EF8F9096CEDC /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 31E3E745D95EE0D5B69905D2 /* GoogleService-Info.plist */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		13B07F961A680F5B00A75B9A /* DadCommunity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DadCommunity.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = DadCommunity/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = DadCommunity/Info.plist; sourceTree = "<group>"; };
+		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = DadCommunity/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		31E3E745D95EE0D5B69905D2 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "DadCommunity/GoogleService-Info.plist"; sourceTree = SOURCE_ROOT; };
+		3B4392A12AC88292D35C810B /* Pods-DadCommunity.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DadCommunity.debug.xcconfig"; path = "Target Support Files/Pods-DadCommunity/Pods-DadCommunity.debug.xcconfig"; sourceTree = "<group>"; };
+		3B6AA4CA96C561F6627FD669 /* Pods_DadCommunity.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_DadCommunity.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		5709B34CF0A7D63546082F79 /* Pods-DadCommunity.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DadCommunity.release.xcconfig"; path = "Target Support Files/Pods-DadCommunity/Pods-DadCommunity.release.xcconfig"; sourceTree = "<group>"; };
+		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = DadCommunity/AppDelegate.swift; sourceTree = "<group>"; };
+		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = DadCommunity/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		13B07F8C1A680F5B00A75B9A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77DF439F70BAED55BE0B1E56 /* Pods_DadCommunity.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		13B07FAE1A68108700A75B9A /* DadCommunity */ = {
+			isa = PBXGroup;
+			children = (
+				13B07FB51A68108700A75B9A /* Images.xcassets */,
+				761780EC2CA45674006654EE /* AppDelegate.swift */,
+				13B07FB61A68108700A75B9A /* Info.plist */,
+				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
+				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				31E3E745D95EE0D5B69905D2 /* GoogleService-Info.plist */,
+			);
+			name = DadCommunity;
+			sourceTree = "<group>";
+		};
+		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+				3B6AA4CA96C561F6627FD669 /* Pods_DadCommunity.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		83CBB9F61A601CBA00E9B192 = {
+			isa = PBXGroup;
+			children = (
+				13B07FAE1A68108700A75B9A /* DadCommunity */,
+				832341AE1AAA6A7D00B99B32 /* Libraries */,
+				83CBBA001A601CBA00E9B192 /* Products */,
+				2D16E6871FA4F8E400B85C8A /* Frameworks */,
+				BBD78D7AC51CEA395F1C20DB /* Pods */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+			usesTabs = 0;
+		};
+		83CBBA001A601CBA00E9B192 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				13B07F961A680F5B00A75B9A /* DadCommunity.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				3B4392A12AC88292D35C810B /* Pods-DadCommunity.debug.xcconfig */,
+				5709B34CF0A7D63546082F79 /* Pods-DadCommunity.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13B07F861A680F5B00A75B9A /* DadCommunity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "DadCommunity" */;
+			buildPhases = (
+				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				13B07F871A680F5B00A75B9A /* Sources */,
+				13B07F8C1A680F5B00A75B9A /* Frameworks */,
+				13B07F8E1A680F5B00A75B9A /* Resources */,
+				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
+				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
+				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				C81205D159B2CCE20B0EFA29 /* [CP-User] [RNFB] Core Configuration */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DadCommunity;
+			productName = DadCommunity;
+			productReference = 13B07F961A680F5B00A75B9A /* DadCommunity.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		83CBB9F71A601CBA00E9B192 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1210;
+				TargetAttributes = {
+					13B07F861A680F5B00A75B9A = {
+						LastSwiftMigration = 1120;
+					};
+				};
+			};
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "DadCommunity" */;
+			compatibilityVersion = "Xcode 12.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 83CBB9F61A601CBA00E9B192;
+			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				13B07F861A680F5B00A75B9A /* DadCommunity */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		13B07F8E1A680F5B00A75B9A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
+				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				B50B9D9DB93A6AC0452C7864 /* PrivacyInfo.xcprivacy in Resources */,
+				CB2ABF42F627EF8F9096CEDC /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/.xcode.env",
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"\\\"$WITH_ENVIRONMENT\\\" \\\"$REACT_NATIVE_XCODE\\\"\"\n";
+		};
+		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DadCommunity/Pods-DadCommunity-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DadCommunity/Pods-DadCommunity-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DadCommunity/Pods-DadCommunity-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-DadCommunity-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		C81205D159B2CCE20B0EFA29 /* [CP-User] [RNFB] Core Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNFB] Core Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n\n##########################################################################\n##########################################################################\n#\n#  NOTE THAT IF YOU CHANGE THIS FILE YOU MUST RUN pod install AFTERWARDS\n#\n#  This file is installed as an Xcode build script in the project file\n#  by cocoapods, and you will not see your changes until you pod install\n#\n##########################################################################\n##########################################################################\n\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_JSON_ROOT=\"'react-native'\"\n_JSON_FILE_NAME='firebase.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"note:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"note:      '$1' already exists\"\n}\n\nfunction getFirebaseJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"note: -> RNFB build script started\"\necho \"note: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"note:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"note:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  if ! _RN_ROOT_EXISTS=$(ruby -Ku -e \"require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\"); then\n    echo \"error: Failed to parse firebase.json, check for syntax errors.\"\n    exit 1\n  fi\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"error: python3 not found, firebase.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n×}y¶‰Ëkºwµç}µ…Ñ¥}ÍÉ••¹}É•Á½ÉÑ¥¹}•¹…‰±•‘q¸€}91eQ%M}UQ=}MI9}IA=IQ%9ô¡•Ñ¥É•‰…Í•)Í½¹-•åY…±Õ”pˆ‘})M=9}=UQAUQ}I]pˆp‰½½±•}…¹…±åÑ¥Í}…ÕÑ½µ…Ñ¥}ÍÉ••¹}É•Á½ÉÑ¥¹}•¹…‰±•‘pˆ¥q¸€¥˜ml€‘}91eQ%M}UQ=}MI9}IA=IQ%9utìÑ¡•¹q¸€€€}A1%MQ}9QIe}-eL¬ô¡p‰¥É•‰…Í•ÕÑ½µ…Ñ¥MÉ••¹I•Á½ÉÑ¥¹¹…‰±•‘pˆ¥q¸€€€}A1%MQ}9QIe}QeAL¬ô¡p‰‰½½±pˆ¥q¸€€€}A1%MQ}9QIe}Y1UL¬ô¡pˆ¡©Í½¹	½½±Q½e•Í9¼pˆ‘}91eQ%M}UQ=}MI9}IA=IQ%9pˆ¥pˆ¥q¸€™¥q¹q¸€€Œ½¹™¥œ¹Á•É™}…ÕÑ½}½±±•Ñ¥½¹}•¹…‰±•‘q¸€}AI}UQ=}=11Q%=8ô¡•Ñ¥É•‰…Í•)Í½¹-•åY…±Õ”pˆ‘})M=9}=UQAUQ}I]pˆp‰Á•É™}…ÕÑ½}½±±•Ñ¥½¹}•¹…‰±•‘pˆ¥q¸€¥˜ml€‘}AI}UQ=}=11Q%=8utìÑ¡•¹q¸€€€}A1%MQ}9QIe}-eL¬ô¡p‰™¥É•‰…Í•}Á•É™½Éµ…¹•}½±±•Ñ¥½¹}•¹…‰±•‘pˆ¥q¸€€€}A1%MQ}9QIe}QeAL¬ô¡p‰‰½½±pˆ¥q¸€€€}A1%MQ}9QIe}Y1UL¬ô¡pˆ¡©Í½¹	½½±Q½e•Í9¼pˆ‘}AI}UQ=}=11Q%=9pˆ¥pˆ¥q¸€™¥q¹q¸€€Œ½¹™¥œ¹Á•É™}½±±•Ñ¥½¹}‘•…Ñ¥Ù…Ñ•‘q¸€}AI}Q%YQô¡•Ñ¥É•‰…Í•)Í½¹-•åY…±Õ”pˆ‘})M=9}=UQAUQ}I]pˆp‰Á•É™}½±±•Ñ¥½¹}‘•…Ñ¥Ù…Ñ•‘pˆ¥q¸€¥˜ml€‘}AI}Q%YQutìÑ¡•¹q¸€€€}A1%MQ}9QIe}-eL¬ô¡p‰™¥É•‰…Í•}Á•É™½Éµ…¹•}½±±•Ñ¥½¹}‘•…Ñ¥Ù…Ñ•‘pˆ¥q¸€€€}A1%MQ}9QIe}QeAL¬ô¡p‰‰½½±pˆ¥q¸€€€}A1%MQ}9QIe}Y1UL¬ô¡pˆ¡©Í½¹	½½±Q½e•Í9¼pˆ‘}AI}Q%YQpˆ¥pˆ¥q¸€™¥q¹q¸€€Œ½¹™¥œ¹µ•ÍÍ…¥¹}…ÕÑ½}¥¹¥Ñ}•¹…‰±•‘q¸€}5MM%9}UQ=}%9%Pô¡•Ñ¥É•‰…Í•)Í½¹-•åY…±Õ”pˆ‘})M=9}=UQAUQ}I]pˆp‰µ•ÍÍ…¥¹}…ÕÑ½}¥¹¥Ñ}•¹…‰±•‘pˆ¥q¸€¥˜ml€‘}5MM%9}UQ=}%9%PutìÑ¡•¹q¸€€€}A1%MQ}9QIe}-eL¬ô¡p‰¥É•‰…Í•5•ÍÍ…¥¹ÕÑ½%¹¥Ñ¹…‰±•‘pˆ¥q¸€€€}A1%MQ}9QIe}QeAL¬ô¡p‰‰½½±pˆ¥q¸€€€}A1%MQ}9QIe}Y1UL¬ô¡pˆ¡©Í½¹	½½±Q½e•Í9¼pˆ‘}5MM%9}UQ=}%9%Qpˆ¥pˆ¥q¸€™¥q¹q¸€€Œ½¹™¥œ¹¥¹}…ÁÁ}µ•ÍÍ…¥¹}…ÕÑ½}½±±±•Ñ¥½¹}•¹…‰±•‘q¸€}%5}UQ=}%9%Pô¡•Ñ¥É•‰…Í•)Í½¹-•åY…±Õ”pˆ‘})M=9}=UQAUQ}I]pˆp‰¥¹}…ÁÁ}µ•ÍÍ…¥¹}…ÕÑ½}½±±•Ñ¥½¹}•¹…‰±•‘pˆ¥q¸€¥˜ml€‘}%5}UQ=}%9%PutìÑ¡•¹q¸€€€}A1%MQ}9QIe}-eL¬ô¡p‰¥É•‰…Í•%¹ÁÁ5•ÍÍ…¥¹ÕÑ½µ…Ñ¥…Ñ…½±±•Ñ¥½¹¹…‰±•‘pˆ¥q¸€€€}A1%MQ}9QIe}QeAL¬ô¡p‰‰½½±pˆ¥q¸€€€}A1%MQ}9QIe}Y1UL¬ô¡pˆ¡©Í½¹	½½±Q½e•Í9¼pˆ‘}%5}UQ=}%9%Qpˆ¥pˆ¥q¸€™¥q¹q¸€€Œ½¹™¥œ¹…ÁÁ}¡•­}Ñ½­•¹}…ÕÑ½}É•™É•Í¡q¸€}AA}!-}Q=-9}UQ=}IIM ô¡•Ñ¥É•‰…Í•)Í½¹-•åY…±Õ”pˆ‘})M=9}=UQAUQ}I]pˆp‰…ÁÁ}¡•­}Ñ½­•¹}…ÕÑ½}É•™É•Í¡pˆ¥q¸€¥˜ml€‘}AA}!-}Q=-9}UQ=}IIM utìÑ¡•¹q¸€€€}A1%MQ}9QIe}-eL¬ô¡p‰¥É•‰…Í•ÁÁ¡•­Q½­•¹ÕÑ½I•™É•Í¡¹…‰±•‘pˆ¥q¸€€€}A1%MQ}9QIe}QeAL¬ô¡p‰‰½½±pˆ¥q¸€€€}A1%MQ}9QIe}Y1UL¬ô¡pˆ¡©Í½¹	½½±Q½e•Í9¼pˆ‘}AA}!-}Q=-9}UQ=}IIM!pˆ¥pˆ¥q¸€™¥q¹q¸€€Œ½¹™¥œ¹É…Í¡±åÑ¥Í}‘¥Í…‰±•}…ÕÑ½}‘¥Í…‰±•È€´Õ¹‘½Õµ•¹Ñ•™½È¹½Ü€´µ…¥¹±ä™½È‘•‰Õ¥¹œ°‘½Õµ•¹Ğ¥˜‰•½µ•ÌÕÍ•™Õ±q¸€}IM!1eQ%M}UQ=}%M	1}9	1ô¡•Ñ¥É•‰…Í•)Í½¹-•åY…±Õ”pˆ‘})M=9}=UQAUQ}I]pˆp‰É…Í¡±åÑ¥Í}‘¥Í…‰±•}…ÕÑ½}‘¥Í…‰±•Épˆ¥q¸€¥˜ml€‘}IM!1eQ%M}UQ=}%M	1}9	1€ôôp‰ÑÉÕ•pˆutìÑ¡•¹q¸€€€•¡¼p‰¥Í…‰±•É…Í¡±åÑ¥Ì…ÕÑ¼‘¥Í…‰±•È¹pˆ€Œ‘¼¹½Ñ¡¥¹q¸€•±Í•q¸€€€}A1%MQ}9QIe}-eL¬ô¡p‰¥É•‰…Í•É…Í¡±åÑ¥Í½±±•Ñ¥½¹¹…‰±•‘pˆ¥q¸€€€}A1%MQ}9QIe}QeAL¬ô¡p‰‰½½±pˆ¥q¸€€€}A1%MQ}9QIe}Y1UL¬ô¡p‰9=pˆ¥q¸€™¥q¹•±Í•q¸€}A1%MQ}9QIe}-eL¬ô¡p‰™¥É•‰…Í•}©Í½¹}É…İpˆ¥q¸€}A1%MQ}9QIe}QeAL¬ô¡p‰ÍÑÉ¥¹pˆ¥q¸€}A1%MQ}9QIe}Y1UL¬ô¡pˆ‘})M=9}=UQAUQ}	MØÑpˆ¥q¸€•¡¼p‰İ…É¹¥¹œè€€™¥É•‰…Í”¹©Í½¸™¥±”İ…Ì¹½Ğ™½Õ¹°İ¡¥±ÍĞÑ¡¥Ì™¥±”¥Ì½ÁÑ¥½¹…°¥Ğ¥ÌÉ•½µµ•¹‘•Ñ¼¥¹±Õ‘”¥ĞÑ¼½¹™¥ÕÉ”™¥É•‰…Í”Í•ÉÙ¥•Ì¥¸I•…Ğ9…Ñ¥Ù”¥É•‰…Í”¹p‰q¹™¤íq¹q¹•¡¼p‰¹½Ñ”è€È¤%¹©•Ñ¥¹œ%¹™¼¹Á±¥ÍĞ•¹ÑÉ¥•Ìèp‰q¹q¸Œ1½œ½ÕĞÑ¡”­•åÌİ”É”…‘‘¥¹q¹™½È¤¥¸pˆ‘ì…}A1%MQ}9QIe}-eMmuõpˆì‘½q¸€•¡¼pˆ€€€€´ø€€‘¤¤€‘í}A1%MQ}9QIe}-eMl‘¥uõpˆpˆ‘í}A1%MQ}9QIe}QeAMl‘¥uõpˆpˆ‘í}A1%MQ}9QIe}Y1UMl‘¥uõp‰q¹‘½¹•q¹q¹™½ÈÁ±¥ÍĞ¥¸pˆ‘í}QIQ}A1%MQõpˆpˆ‘í}Me5}A1%MQõpˆ€ì‘½q¸€¥˜ml€µ˜pˆ‘íÁ±¥ÍÑõpˆutìÑ¡•¹q¹q¸€€€€ŒÁ…Ñ¡Ìİ¥Ñ ÍÁ…•Ì‰É•…¬Ñ¡”…±°Ñ¼Í•ÑA±¥ÍÑY…±Õ”¸Ñ•µÁ½É…É¥±äµ½‘¥™åq¸€€€€ŒÑ¡”Í¡•±°¥¹Ñ•É¹…°™¥•±Í•Á…É…Ñ½ÈÙ…É¥…‰±”€¡%L¤°İ¡¥ ¹½Éµ…±±åq¸€€€€Œ¥¹±Õ‘•ÌÍÁ…•Ì°Ñ¼½¹Í¥ÍĞ½¹±ä½˜±¥¹”‰É•…­Íq¸€€€½±‘¥™Ìô‘%Mq¸€€€%Lõp‰q¹p‰q¹q¸€€€™½È¤¥¸pˆ‘ì…}A1%MQ}9QIe}-eMmuõpˆì‘½q¸€€€€€Í•ÑA±¥ÍÑY…±Õ”pˆ‘í}A1%MQ}9QIe}-eMl‘¥uõpˆpˆ‘í}A1%MQ}9QIe}QeAMl‘¥uõpˆpˆ‘í}A1%MQ}9QIe}Y1UMl‘¥uõpˆpˆ‘íÁ±¥ÍÑõp‰q¸€€€‘½¹•q¹q¸€€€€ŒÉ•ÍÑ½É”Ñ¡”½É¥¥¹…°¥¹Ñ•É¹…°™¥•±Í•Á…É…Ñ½ÈÙ…±Õ•q¸€€€%Lô‘½±‘¥™Íq¸€•±Í•q¸€€€•¡¼p‰İ…É¹¥¹œè€€%¹™¼¹Á±¥ÍĞ‰Õ¥±½ÕÑÁÕĞ™¥±”İ…Ì¹½Ğ™½Õ¹€ ‘íÁ±¥ÍÑô¥p‰q¸€™¥q¹‘½¹•q¹q¹•¡¼p‰¹½Ñ”è€ğ´I9‰Õ¥±ÍÉ¥ÁĞ™¥¹¥Í¡•‘p‰q¸ˆì4($%ôì4($%ÈÌÕÀÕÀàÄÌàÈÔÌäÈäà€¼¨mAt½ÁäA½‘ÌI•Í½ÕÉ•Ì€¨¼€ôì4($$%¥Í„€ôA	aM¡•±±MÉ¥ÁÑ	Õ¥±‘A¡…Í”ì4($$%‰Õ¥±‘Ñ¥½¹5…Í¬€ô€ÈÄĞÜĞàÌØĞÜì4($$%™¥±•Ì€ô€ 4($$$¤ì4($$%¥¹ÁÕÑ¥±•1¥ÍÑA…Ñ¡Ì€ô€ 4($$$$ˆ‘íA=M}I==Qô½Q…É•ĞMÕÁÁ½ÉĞ¥±•Ì½A½‘Ìµ…‘½µµÕ¹¥Ñä½A½‘Ìµ…‘½µµÕ¹¥ÑäµÉ•Í½ÕÉ•Ì´‘í=9%UIQ%=9ôµ¥¹ÁÕĞµ™¥±•Ì¹á™¥±•±¥ÍĞˆ°4($$$¤ì4($$%¹…µ”€ô€‰mAt½ÁäA½‘ÌI•Í½ÕÉ•Ìˆì4($$%½ÕÑÁÕÑ¥±•1¥ÍÑA…Ñ¡Ì€ô€ 4($$$$ˆ‘íA=M}I==Qô½Q…É•ĞMÕÁÁ½ÉĞ¥±•Ì½A½‘Ìµ…‘½µµÕ¹¥Ñä½A½‘Ìµ…‘½µµÕ¹¥ÑäµÉ•Í½ÕÉ•Ì´‘í=9%UIQ%=9ôµ½ÕÑÁÕĞµ™¥±•Ì¹á™¥±•±¥ÍĞˆ°4($$$¤ì4($$%ÉÕ¹=¹±å½É•Á±½åµ•¹ÑA½ÍÑÁÉ½•ÍÍ¥¹œ€ô€Àì4($$%Í¡•±±A…Ñ €ô€½‰¥¸½Í ì4($$%Í¡•±±MÉ¥ÁĞ€ô€‰pˆ‘íA=M}I==Qô½Q…É•ĞMÕÁÁ½ÉĞ¥±•Ì½A½‘Ìµ…‘½µµÕ¹¥Ñä½A½‘Ìµ…‘½µµÕ¹¥ÑäµÉ•Í½ÕÉ•Ì¹Í¡p‰q¸ˆì4($$%Í¡½İ¹ÙY…ÉÍ%¹1½œ€ô€Àì4($%ôì4(¼¨¹A	aM¡•±±MÉ¥ÁÑ	Õ¥±‘A¡…Í”Í•Ñ¥½¸€¨¼4(4(¼¨	•¥¸A	aM½ÕÉ•Í	Õ¥±‘A¡…Í”Í•Ñ¥½¸€¨¼4($$ÄÍÀİàÜÅØàÁÕÀÁÜÕå€¼¨M½ÕÉ•Ì€¨¼€ôì4($$%¥Í„€ôA	aM½ÕÉ•Í	Õ¥±‘A¡…Í”ì4($$%‰Õ¥±‘Ñ¥½¹5…Í¬€ô€ÈÄĞÜĞàÌØĞÜì4($$%™¥±•Ì€ô€ 4($$$$ÜØÄÜàÁÉĞÔØÜĞÀÀØØÔÑ€¼¨ÁÁ•±•…Ñ”¹Íİ¥™Ğ¥¸M½ÕÉ•Ì€¨¼°4($$$¤ì4($$%ÉÕ¹=¹±å½É•Á±½åµ•¹ÑA½ÍÑÁÉ½•ÍÍ¥¹œ€ô€Àì4($%ôì4(¼¨¹A	aM½ÕÉ•Í	Õ¥±‘A¡…Í”Í•Ñ¥½¸€¨¼4(4(¼¨	•¥¸a	Õ¥±‘½¹™¥ÕÉ…Ñ¥½¸Í•Ñ¥½¸€¨¼4($$ÄÍÀİäĞÅØàÁÕÀÁÜÕå€¼¨•‰Õœ€¨¼€ôì4($$%¥Í„€ôa	Õ¥±‘½¹™¥ÕÉ…Ñ¥½¸ì4($$%‰…Í•½¹™¥ÕÉ…Ñ¥½¹I•™•É•¹”€ô€ÍĞÌäÉÄÉààÈäÉÌÕàÄÁ€¼¨A½‘Ìµ…‘½µµÕ¹¥Ñä¹‘•‰Õœ¹á½¹™¥œ€¨¼ì4($$%‰Õ¥±‘M•ÑÑ¥¹Ì€ôì4($$$%MMQQ1=}=5A%1I}AA%=9}95€ôÁÁ%½¸ì4($$$%19}9	1}5=U1L€ôeLì4($$$%=}M%9}9Q%Q159QL€ô…‘½µµÕ¹¥Ñä½…‘½µµÕ¹¥Ñä¹•¹Ñ¥Ñ±•µ•¹ÑÌì4($$$%UII9Q}AI=)Q}YIM%=8€ô€Ğì4($$$%Y1=A59Q}Q4€ô€ÜäİàÍe!Xì4($$$%9	1}	%Q=€ô9<ì4($$$%%9=A1%MQ}%1€ô…‘½µµÕ¹¥Ñä½%¹™¼¹Á±¥ÍĞì4($$$%%A!=9=M}A1=e59Q}QIP€ô€ÄÔ¸Äì4($$$%1}IU9AQ!}MI!}AQ!L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$‰•á•ÕÑ…‰±•}Á…Ñ ½É…µ•İ½É­Ìˆ°4($$$$¤ì4($$$%5I-Q%9}YIM%=8€ô€Ä¸Àì4($$$%=Q!I}11L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$ˆµ=‰©ˆ°4($$$$$ˆµ±Œ¬¬ˆ°4($$$$¤ì4($$$%AI=UQ}	U91}%9Q%%H€ô½´¹‘…‘½µµÕ¹¥Ñä¹…ÁÀì4($$$%AI=UQ}95€ô…‘½µµÕ¹¥Ñäì4($$$%MUAA=IQ}A1Q=I5L€ô€‰¥Á¡½¹•½Ì¥Á¡½¹•Í¥µÕ±…Ñ½Èˆì4($$$%M]%Q}=AQ%5%iQ%=9}1Y0€ô€ˆµ=¹½¹”ˆì4($$$%M]%Q}YIM%=8€ô€Ô¸Àì4($$$%QIQ}Y%}5%1d€ô€Äì4($$$%YIM%=9%9}MeMQ4€ô€‰…ÁÁ±”µ•¹•É¥Œˆì4($$%ôì4($$%¹…µ”€ô•‰Õœì4($%ôì4($$ÄÍÀİäÔÅØàÁÕÀÁÜÕå€¼¨I•±•…Í”€¨¼€ôì4($$%¥Í„€ôa	Õ¥±‘½¹™¥ÕÉ…Ñ¥½¸ì4($$%‰…Í•½¹™¥ÕÉ…Ñ¥½¹I•™•É•¹”€ô€ÔÜÀåÌÑÁİØÌÔĞØÀàÉÜä€¼¨A½‘Ìµ…‘½µµÕ¹¥Ñä¹É•±•…Í”¹á½¹™¥œ€¨¼ì4($$%‰Õ¥±‘M•ÑÑ¥¹Ì€ôì4($$$%MMQQ1=}=5A%1I}AA%=9}95€ôÁÁ%½¸ì4($$$%19}9	1}5=U1L€ôeLì4($$$%=}M%9}9Q%Q159QL€ô…‘½µµÕ¹¥Ñä½…‘½µµÕ¹¥Ñä¹•¹Ñ¥Ñ±•µ•¹ÑÌì4($$$%UII9Q}AI=)Q}YIM%=8€ô€Ğì4($$$%Y1=A59Q}Q4€ô€ÜäİàÍe!Xì4($$$%%9=A1%MQ}%1€ô…‘½µµÕ¹¥Ñä½%¹™¼¹Á±¥ÍĞì4($$$%%A!=9=M}A1=e59Q}QIP€ô€ÄÔ¸Äì4($$$%1}IU9AQ!}MI!}AQ!L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$‰•á•ÕÑ…‰±•}Á…Ñ ½É…µ•İ½É­Ìˆ°4($$$$¤ì4($$$%5I-Q%9}YIM%=8€ô€Ä¸Àì4($$$%=Q!I}11L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$ˆµ=‰©ˆ°4($$$$$ˆµ±Œ¬¬ˆ°4($$$$¤ì4($$$%AI=UQ}	U91}%9Q%%H€ô½´¹‘…‘½µµÕ¹¥Ñä¹…ÁÀì4($$$%AI=UQ}95€ô…‘½µµÕ¹¥Ñäì4($$$%MUAA=IQ}A1Q=I5L€ô€‰¥Á¡½¹•½Ì¥Á¡½¹•Í¥µÕ±…Ñ½Èˆì4($$$%M]%Q}YIM%=8€ô€Ô¸Àì4($$$%QIQ}Y%}5%1d€ô€Äì4($$$%YIM%=9%9}MeMQ4€ô€‰…ÁÁ±”µ•¹•É¥Œˆì4($$%ôì4($$%¹…µ”€ôI•±•…Í”ì4($%ôì4($$àÍ		ÈÀÅØÀÅ	ÀÁåÄäÈ€¼¨•‰Õœ€¨¼€ôì4($$%¥Í„€ôa	Õ¥±‘½¹™¥ÕÉ…Ñ¥½¸ì4($$%‰Õ¥±‘M•ÑÑ¥¹Ì€ôì4($$$%1]eM}MI!}UMI}AQ!L€ô9<ì4($$$%19}91eiI}1=1%i	%1%Qe}9=91=1%i€ôeLì4($$$%19}aa}19U}MQ9I€ô€‰Œ¬¬ÈÀˆì4($$$%19}aa}1%	IId€ô€‰±¥‰Œ¬¬ˆì4($$$%19}9	1}5=U1L€ôeLì4($$$%19}9	1}=	)}I€ôeLì4($$$%19}]I9}	1=-}AQUI}UQ=I1M%9€ôeLì4($$$%19}]I9}	==1}=9YIM%=8€ôeLì4($$$%19}]I9}=55€ôeLì4($$$%19}]I9}=9MQ9Q}=9YIM%=8€ôeLì4($$$%19}]I9}AIQ}=	)}%5A159QQ%=9L€ôeLì4($$$%19}]I9}%IQ}=	)}%M}UM€ôeM}II=Hì4($$$%19}]I9}5AQe}	=d€ôeLì4($$$%19}]I9}9U5}=9YIM%=8€ôeLì4($$$%19}]I9}%9%9%Q}IUIM%=8€ôeLì4($$$%19}]I9}%9Q}=9YIM%=8€ôeLì4($$$%19}]I9}9=9}1%QI1}9U11}=9YIM%=8€ôeLì4($$$%19}]I9}=	)}%5A1%%Q}IQ%9}M1€ôeLì4($$$%19}]I9}=	)}1%QI1}=9YIM%=8€ôeLì4($$$%19}]I9}=	)}I==Q}1ML€ôeM}II=Hì4($$$%19}]I9}EU=Q}%91U}%9}I5]=I-}!H€ôeLì4($$$%19}]I9}I9}1==A}91eM%L€ôeLì4($$$%19}]I9}MQI%Q}AI=Q=QeAL€ôeLì4($$$%19}]I9}MUMA%%=UM}5=Y€ôeLì4($$$%19}]I9}U9I!	1}=€ôeLì4($$$%19}]I9}}UA1%Q}5Q!=}5Q €ôeLì4($$$$‰=}M%9}%9Q%QemÍ‘¬õ¥Á¡½¹•½Ì©tˆ€ô€‰¥A¡½¹”•Ù•±½Á•Èˆì4($$$%=Ae}A!M}MQI%@€ô9<ì4($$$%9	1}MQI%Q}=	)}5MM9€ôeLì4($$$%9	1}QMQ	%1%Qd€ôeLì4($$$$‰a1U}I!MmÍ‘¬õ¥Á¡½¹•Í¥µÕ±…Ñ½È©tˆ€ô€ˆˆì4($$$%}}19U}MQ9I€ô¹Ôääì4($$$%}e95%}9=}A%€ô9<ì4($$$%}9=}=55=9}	1=-L€ôeLì4($$$%}=AQ%5%iQ%=9}1Y0€ô€Àì4($$$%}AIAI=MM=I}%9%Q%=9L€ô€ 4($$$$$‰	UôÄˆ°4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$¤ì4($$$%}Me5	=1M}AI%YQ}aQI8€ô9<ì4($$$%}]I9|ØÑ}Q=|ÌÉ}	%Q}=9YIM%=8€ôeLì4($$$%}]I9}	=UQ}IQUI9}QeA€ôeM}II=Hì4($$$%}]I9}U91I}M1Q=H€ôeLì4($$$%}]I9}U9%9%Q%1%i}UQ=L€ôeM}IMM%Yì4($$$%}]I9}U9UM}U9Q%=8€ôeLì4($$$%}]I9}U9UM}YI%	1€ôeLì4($$$%!I}MI!}AQ!L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸½É•…Ğ½¹…Ñ¥Ù•µ½‘Õ±”½½É”ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉÕ¹Ñ¥µ••á•ÕÑ½Èˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉÕ¹Ñ¥µ••á•ÕÑ½È½Á±…Ñ™½É´½¥½Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸µM…µÁ±•Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸µM…µÁ±•Ì½Á±…Ñ™½É´½¥½Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ğµ…‰É¥Œ½É•…Ğ½É•¹‘•É•È½½µÁ½¹•¹ÑÌ½Ù¥•Ü½Á±…Ñ™½É´½áàˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ğµ9…Ñ¥Ù•5½‘Õ±•ÍÁÁ±”ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉ…Á¡¥Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉ…Á¡¥Ì½É•…Ğ½É•¹‘•É•È½É…Á¡¥Ì½Á±…Ñ™½É´½¥½Ìˆ°4($$$$¤ì4($$$%%A!=9=M}A1=e59Q}QIP€ô€ÄÔ¸Äì4($$$%1}IU9AQ!}MI!}AQ!L€ô€ 4($$$$$½ÕÍÈ½±¥ˆ½Íİ¥™Ğ°4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$¤ì4($$$%1%	IIe}MI!}AQ!L€ô€ 4($$$$$‰pˆ¡M-I==P¤½ÕÍÈ½±¥ˆ½Íİ¥™Ñpˆˆ°4($$$$$‰pˆ¡Q==1!%9}%H¤½ÕÍÈ½±¥ˆ½Íİ¥™Ğ¼¡A1Q=I5}95¥pˆˆ°4($$$$$‰pˆ¡¥¹¡•É¥Ñ•¥pˆˆ°4($$$$¤ì4($$$%5Q1}9	1}	U}%9<€ôeLì4($$$%=91e}Q%Y}I €ôeLì4($$$%=Q!I}1L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$ˆµIQ}I5=Y}1e}I ôÄˆ°4($$$$¤ì4($$$%=Q!I}A1UMA1UM1L€ô€ 4($$$$$ˆ¡=Q!I}1L¤ˆ°4($$$$$ˆµ=11e}9=}=9%ˆ°4($$$$$ˆµ=11e}5=	%1ôÄˆ°4($$$$$ˆµ=11e}UM}1%	A@ôÄˆ°4($$$$$ˆµ=11e}}9=}=I=UQ%9LôÄˆ°4($$$$$ˆµ=11e}!Y}1=-}QQ%5ôÄˆ°4($$$$$ˆµIQ}I5=Y}1e}I ôÄˆ°4($$$$¤ì4($$$%IQ}9Q%Y}AQ €ô€ˆ‘íA=M}I==Qô¼¸¸¼¸¸½¹½‘•}µ½‘Õ±•Ì½É•…Ğµ¹…Ñ¥Ù”ˆì4($$$%M-I==P€ô¥Á¡½¹•½Ìì4($$$%M]%Q}Q%Y}=5A%1Q%=9}=9%Q%=9L€ô€ˆ¡¥¹¡•É¥Ñ•¤	Uˆì4($$$%M]%Q}9	1}aA1%%Q}5=U1L€ô9<ì4($$$%UM}!I5L€ôÑÉÕ”ì4($$%ôì4($$%¹…µ”€ô•‰Õœì4($%ôì4($$àÍ		ÈÄÅØÀÅ	ÀÁåÄäÈ€¼¨I•±•…Í”€¨¼€ôì4($$%¥Í„€ôa	Õ¥±‘½¹™¥ÕÉ…Ñ¥½¸ì4($$%‰Õ¥±‘M•ÑÑ¥¹Ì€ôì4($$$%1]eM}MI!}UMI}AQ!L€ô9<ì4($$$%19}91eiI}1=1%i	%1%Qe}9=91=1%i€ôeLì4($$$%19}aa}19U}MQ9I€ô€‰Œ¬¬ÈÀˆì4($$$%19}aa}1%	IId€ô€‰±¥‰Œ¬¬ˆì4($$$%19}9	1}5=U1L€ôeLì4($$$%19}9	1}=	)}I€ôeLì4($$$%19}]I9}	1=-}AQUI}UQ=I1M%9€ôeLì4($$$%19}]I9}	==1}=9YIM%=8€ôeLì4($$$%19}]I9}=55€ôeLì4($$$%19}]I9}=9MQ9Q}=9YIM%=8€ôeLì4($$$%19}]I9}AIQ}=	)}%5A159QQ%=9L€ôeLì4($$$%19}]I9}%IQ}=	)}%M}UM€ôeM}II=Hì4($$$%19}]I9}5AQe}	=d€ôeLì4($$$%19}]I9}9U5}=9YIM%=8€ôeLì4($$$%19}]I9}%9%9%Q}IUIM%=8€ôeLì4($$$%19}]I9}%9Q}=9YIM%=8€ôeLì4($$$%19}]I9}9=9}1%QI1}9U11}=9YIM%=8€ôeLì4($$$%19}]I9}=	)}%5A1%%Q}IQ%9}M1€ôeLì4($$$%19}]I9}=	)}1%QI1}=9YIM%=8€ôeLì4($$$%19}]I9}=	)}I==Q}1ML€ôeM}II=Hì4($$$%19}]I9}EU=Q}%91U}%9}I5]=I-}!H€ôeLì4($$$%19}]I9}I9}1==A}91eM%L€ôeLì4($$$%19}]I9}MQI%Q}AI=Q=QeAL€ôeLì4($$$%19}]I9}MUMA%%=UM}5=Y€ôeLì4($$$%19}]I9}U9I!	1}=€ôeLì4($$$%19}]I9}}UA1%Q}5Q!=}5Q €ôeLì4($$$$‰=}M%9}%9Q%QemÍ‘¬õ¥Á¡½¹•½Ì©tˆ€ô€‰¥A¡½¹”•Ù•±½Á•Èˆì4($$$%=Ae}A!M}MQI%@€ôeLì4($$$%9	1}9M}MMIQ%=9L€ô9<ì4($$$%9	1}MQI%Q}=	)}5MM9€ôeLì4($$$$‰a1U}I!MmÍ‘¬õ¥Á¡½¹•Í¥µÕ±…Ñ½È©tˆ€ô€ˆˆì4($$$%}}19U}MQ9I€ô¹Ôääì4($$$%}9=}=55=9}	1=-L€ôeLì4($$$%}]I9|ØÑ}Q=|ÌÉ}	%Q}=9YIM%=8€ôeLì4($$$%}]I9}	=UQ}IQUI9}QeA€ôeM}II=Hì4($$$%}]I9}U91I}M1Q=H€ôeLì4($$$%}]I9}U9%9%Q%1%i}UQ=L€ôeM}IMM%Yì4($$$%}]I9}U9UM}U9Q%=8€ôeLì4($$$%}]I9}U9UM}YI%	1€ôeLì4($$$%!I}MI!}AQ!L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸½É•…Ğ½¹…Ñ¥Ù•µ½‘Õ±”½½É”ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉÕ¹Ñ¥µ••á•ÕÑ½Èˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉÕ¹Ñ¥µ••á•ÕÑ½È½Á±…Ñ™½É´½¥½Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸µM…µÁ±•Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ñ½µµ½¸µM…µÁ±•Ì½Á±…Ñ™½É´½¥½Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ğµ…‰É¥Œ½É•…Ğ½É•¹‘•É•È½½µÁ½¹•¹ÑÌ½Ù¥•Ü½Á±…Ñ™½É´½áàˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…Ğµ9…Ñ¥Ù•5½‘Õ±•ÍÁÁ±”ˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉ…Á¡¥Ìˆ°4($$$$$ˆ‘íA=M}I==Qô½I•…ĞµÉ…Á¡¥Ì½É•…Ğ½É•¹‘•É•È½É…Á¡¥Ì½Á±…Ñ™½É´½¥½Ìˆ°4($$$$¤ì4($$$%%A!=9=M}A1=e59Q}QIP€ô€ÄÔ¸Äì4($$$%1}IU9AQ!}MI!}AQ!L€ô€ 4($$$$$½ÕÍÈ½±¥ˆ½Íİ¥™Ğ°4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$¤ì4($$$%1%	IIe}MI!}AQ!L€ô€ 4($$$$$‰pˆ¡M-I==P¤½ÕÍÈ½±¥ˆ½Íİ¥™Ñpˆˆ°4($$$$$‰pˆ¡Q==1!%9}%H¤½ÕÍÈ½±¥ˆ½Íİ¥™Ğ¼¡A1Q=I5}95¥pˆˆ°4($$$$$‰pˆ¡¥¹¡•É¥Ñ•¥pˆˆ°4($$$$¤ì4($$$%5Q1}9	1}	U}%9<€ô9<ì4($$$%=Q!I}1L€ô€ 4($$$$$ˆ¡¥¹¡•É¥Ñ•¤ˆ°4($$$$$ˆµIQ}I5=Y}1e}I ôÄˆ°4($$$$¤ì4($$$%=Q!I}A1UMA1UM1L€ô€ 4($$$$$ˆ¡=Q!I}1L¤ˆ°4($$$$$ˆµ=11e}9=}=9%ˆ°4($$$$$ˆµ=11e}5=	%1ôÄˆ°4($$$$$ˆµ=11e}UM}1%	A@ôÄˆ°4($$$$$ˆµ=11e}}9=}=I=UQ%9LôÄˆ°4($$$$$ˆµ=11e}!Y}1=-}QQ%5ôÄˆ°4($$$$$ˆµIQ}I5=Y}1e}I ôÄˆ°4($$$$¤ì4($$$%IQ}9Q%Y}AQ €ô€ˆ‘íA=M}I==Qô¼¸¸¼¸¸½¹½‘•}µ½‘Õ±•Ì½É•…Ğµ¹…Ñ¥Ù”ˆì4($$$%M-I==P€ô¥Á¡½¹•½Ìì4($$$%M]%Q}9	1}aA1%%Q}5=U1L€ô9<ì4($$$%UM}!I5L€ôÑÉÕ”ì4($$$%Y1%Q}AI=UP€ôeLì4($$%ôì4($$%¹…µ”€ôI•±•…Í”ì4($%ôì4(¼¨¹a	Õ¥±‘½¹™¥ÕÉ…Ñ¥½¸Í•Ñ¥½¸€¨¼4(4(¼¨	•¥¸a½¹™¥ÕÉ…Ñ¥½¹1¥ÍĞÍ•Ñ¥½¸€¨¼4($$ÄÍÀİäÌÅØàÁÕÀÁÜÕå€¼¨	Õ¥±½¹™¥ÕÉ…Ñ¥½¸±¥ÍĞ™½ÈA	a9…Ñ¥Ù•Q…É•Ğ€‰…‘½µµÕ¹¥Ñäˆ€¨¼€ôì4($$%¥Í„€ôa½¹™¥ÕÉ…Ñ¥½¹1¥ÍĞì4($$%‰Õ¥±‘½¹™¥ÕÉ…Ñ¥½¹Ì€ô€ 4($$$$ÄÍÀİäĞÅØàÁÕÀÁÜÕå€¼¨•‰Õœ€¨¼°4($$$$ÄÍÀİäÔÅØàÁÕÀÁÜÕå€¼¨I•±•…Í”€¨¼°4($$$¤ì4($$%‘•™…Õ±Ñ½¹™¥ÕÉ…Ñ¥½¹%ÍY¥Í¥‰±”€ô€Àì4($$%‘•™…Õ±Ñ½¹™¥ÕÉ…Ñ¥½¹9…µ”€ôI•±•…Í”ì4($%ôì4($$àÍ	åÅØÀÅ	ÀÁåÄäÈ€¼¨	Õ¥±½¹™¥ÕÉ…Ñ¥½¸±¥ÍĞ™½ÈA	aAÉ½©•Ğ€‰…‘½µµÕ¹¥Ñäˆ€¨¼€ôì4($$%¥Í„€ôa½¹™¥ÕÉ…Ñ¥½¹1¥ÍĞì4($$%‰Õ¥±‘½¹™¥ÕÉ…Ñ¥½¹Ì€ô€ 4($$$$àÍ		ÈÀÅØÀÅ	ÀÁåÄäÈ€¼¨•‰Õœ€¨¼°4($$$$àÍ		ÈÄÅØÀÅ	ÀÁåÄäÈ€¼¨I•±•…Í”€¨¼°4($$$¤ì4($$%‘•™…Õ±Ñ½¹™¥ÕÉ…Ñ¥½¹%ÍY¥Í¥‰±”€ô€Àì4($$%‘•™…Õ±Ñ½¹™¥ÕÉ…Ñ¥½¹9…µ”€ôI•±•…Í”ì4($%ôì4(¼¨¹a½¹™¥ÕÉ…Ñ¥½¹1¥ÍĞÍ•Ñ¥½¸€¨¼4(%ôì4(%É½½Ñ=‰©•Ğ€ô€àÍ	åÜÅØÀÅ	ÀÁåÄäÈ€¼¨AÉ½©•Ğ½‰©•Ğ€¨¼ì4)ô4(

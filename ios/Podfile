@@ -1,0 +1,74 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+use_frameworks! :linkage => :static
+$RNFirebaseAsStaticFramework = true
+
+target 'DadCommunity' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  pre_install do |installer|
+    installer.pod_targets.each do |pod|
+      if pod.name.start_with?('RNFB')
+        def pod.build_type
+          Pod::BuildType.static_library
+        end
+      end
+    end
+  end
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |bc|
+        bc.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+        bc.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'gnu++20'
+
+        if target.name.start_with?('RNFB')
+          defs = bc.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || ['$(inherited)']
+          defs = [defs] unless defs.is_a?(Array)
+          defs << 'RCT_REMOVE_LEGACY_ARCH=0' unless defs.include?('RCT_REMOVE_LEGACY_ARCH=0')
+          bc.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = defs
+          bc.build_settings['OTHER_CFLAGS'] = '$(inherited) -DRCT_REMOVE_LEGACY_ARCH=0'
+        end
+      end
+    end
+
+    # Ensure React prebuilt framework is linked for pods using Fabric (Sealable symbol)
+    installer.pods_project.targets.each do |target|
+      if ['RNGestureHandler', 'RNGoogleSignin', 'RNScreens', 'ReactCodegen'].include?(target.name)
+        target.build_configurations.each do |bc|
+          ldflags = bc.build_settings['OTHER_LDFLAGS'] || ['$(inherited)']
+          ldflags = [ldflags] unless ldflags.is_a?(Array)
+          ldflags << '-framework "React"' unless ldflags.any? { |f| f.include?('React') }
+          bc.build_settings['OTHER_LDFLAGS'] = ldflags
+        end
+      end
+    end
+  end
+end

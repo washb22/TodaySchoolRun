@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ì•„ë¹ ì»¤ë®¤ë‹ˆí‹° ê´€ë¦¬ì</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', -apple-system, sans-serif; background: #f0f2f5; color: #1a1a2e; }
+
+    /* Login */
+    .login-container {
+      display: flex; align-items: center; justify-content: center;
+      height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .login-box {
+      background: #fff; border-radius: 16px; padding: 48px; width: 400px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center;
+    }
+    .login-box h1 { font-size: 24px; margin-bottom: 8px; }
+    .login-box p { color: #666; margin-bottom: 32px; }
+    .login-input {
+      width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px;
+      font-size: 15px; margin-bottom: 12px; outline: none;
+    }
+    .login-input:focus { border-color: #667eea; }
+    .btn-login {
+      width: 100%; padding: 14px; border: none; border-radius: 8px;
+      background: #667eea; color: #fff; cursor: pointer; font-size: 16px;
+      font-weight: 600; transition: all 0.2s;
+    }
+    .btn-login:hover { background: #5a6fd6; }
+    .login-error { color: #e74c3c; margin-top: 16px; font-size: 14px; display: none; }
+
+    /* Layout */
+    .app { display: none; }
+    .sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 240px;
+      background: #1a1a2e; color: #fff; padding: 24px 0; z-index: 100;
+      overflow-y: auto;
+    }
+    .sidebar-logo { padding: 0 24px 24px; border-bottom: 1px solid #2a2a4a; font-size: 18px; font-weight: 700; }
+    .sidebar-logo span { color: #667eea; }
+    .sidebar-user { padding: 16px 24px; border-bottom: 1px solid #2a2a4a; font-size: 13px; color: #aaa; }
+    .sidebar-user strong { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; }
+    .sidebar-menu { list-style: none; padding: 12px 0; }
+    .sidebar-menu li {
+      padding: 12px 24px; cursor: pointer; display: flex; align-items: center; gap: 12px;
+      color: #8888aa; transition: all 0.2s; font-size: 14px;
+    }
+    .sidebar-menu li:hover { background: #2a2a4a; color: #fff; }
+    .sidebar-menu li.active { background: #667eea22; color: #667eea; border-right: 3px solid #667eea; }
+    .sidebar-menu li .badge {
+      margin-left: auto; background: #e74c3c; color: #fff; font-size: 11px;
+      padding: 2px 8px; border-radius: 10px;
+    }
+    .sidebar-divider { border-top: 1px solid #2a2a4a; margin: 8px 24px; }
+    .sidebar-label { padding: 8px 24px 4px; font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-logout {
+      position: sticky; bottom: 0; margin: 12px 24px; padding: 10px;
+      border: 1px solid #444; border-radius: 8px;
+      background: #1a1a2e; color: #aaa; cursor: pointer; font-size: 13px; width: calc(100% - 48px);
+    }
+    .btn-logout:hover { background: #2a2a4a; color: #fff; }
+
+    .main { margin-left: 240px; padding: 32px; }
+    .page { display: none !important; }
+    .page.active { display: block !important; }
+    .page-title { font-size: 24px; font-weight: 700; margin-bottom: 24px; }
+
+    /* Stats Cards */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card {
+      background: #fff; border-radius: 12px; padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .stat-card .label { font-size: 13px; color: #888; margin-bottom: 8px; }
+    .stat-card .value { font-size: 28px; font-weight: 700; }
+    .stat-card .sub { font-size: 12px; color: #888; margin-top: 4px; }
+
+    /* Table & Card */
+    .card {
+      background: #fff; border-radius: 12px; padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+    .card-header h2 { font-size: 18px; }
+    .search-box {
+      padding: 8px 16px; border: 1px solid #ddd; border-radius: 8px;
+      font-size: 14px; width: 250px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 12px; border-bottom: 2px solid #eee; font-size: 13px; color: #888; }
+    td { padding: 12px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    tr:hover { background: #f8f9ff; }
+
+    .badge-status { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+    .badge-pending { background: #fff3cd; color: #856404; }
+    .badge-resolved { background: #d4edda; color: #155724; }
+    .badge-active { background: #d4edda; color: #155724; }
+    .badge-banned { background: #f8d7da; color: #721c24; }
+    .badge-category { background: #e8eaff; color: #667eea; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+
+    .btn { padding: 6px 14px; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+    .btn-danger { background: #fee; color: #e74c3c; }
+    .btn-danger:hover { background: #e74c3c; color: #fff; }
+    .btn-primary { background: #667eea; color: #fff; }
+    .btn-primary:hover { background: #5a6fd6; }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+    .btn-success { background: #d4edda; color: #155724; }
+    .btn-success:hover { background: #27ae60; color: #fff; }
+    .btn-warning { background: #fff3cd; color: #856404; }
+    .btn-warning:hover { background: #f0ad4e; color: #fff; }
+    .actions { display: flex; gap: 6px; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 200; align-items: center; justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; padding: 32px; width: 500px;
+      max-height: 80vh; overflow-y: auto;
+    }
+    .modal h2 { margin-bottom: 20px; }
+    .modal-field { margin-bottom: 16px; }
+    .modal-field label { display: block; font-size: 13px; color: #888; margin-bottom: 4px; }
+    .modal-field input, .modal-field textarea, .modal-field select {
+      width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;
+    }
+    .modal-field textarea { min-height: 80px; resize: vertical; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+
+    .empty { text-align: center; padding: 48px; color: #888; }
+    .loading { text-align: center; padding: 48px; color: #888; }
+    .truncate { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Pagination */
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 20px; flex-wrap: wrap; }
+    .pagination button {
+      min-width: 36px; height: 36px; border: 1px solid #ddd; border-radius: 8px;
+      background: #fff; color: #333; cursor: pointer; font-size: 13px; transition: all 0.2s;
+    }
+    .pagination button:hover:not(:disabled) { background: #667eea; color: #fff; border-color: #667eea; }
+    .pagination button.active { background: #667eea; color: #fff; border-color: #667eea; font-weight: 700; }
+    .pagination button:disabled { opacity: 0.4; cursor: default; }
+    .pagination .page-info { font-size: 13px; color: #888; margin: 0 8px; }
+
+    .notif-form textarea { width: 100%; min-height: 80px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; }
+    .notif-form input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; }
+
+    /* Charts */
+    .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .chart-card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .chart-card h3 { font-size: 16px; margin-bottom: 16px; }
+    .chart-card canvas { max-height: 250px; }
+
+    /* Banner/Popup */
+    .banner-preview {
+      background: #f8f9ff; border: 2px dashed #ddd; border-radius: 12px; padding: 20px;
+      text-align: center; margin-bottom: 16px; min-height: 80px;
+    }
+    .toggle-switch { display: flex; align-items: center; gap: 8px; }
+    .toggle-switch input[type="checkbox"] { width: 40px; height: 22px; cursor: pointer; }
+
+    /* Category sortable */
+    .cat-list { list-style: none; }
+    .cat-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+      background: #fff; border: 1px solid #eee; border-radius: 8px; margin-bottom: 8px;
+    }
+    .cat-item .drag-handle { cursor: grab; color: #888; font-size: 18px; }
+    .cat-item .cat-icon { font-size: 24px; }
+    .cat-item .cat-info { flex: 1; }
+    .cat-item .cat-info strong { display: block; }
+    .cat-item .cat-info span { font-size: 12px; color: #888; }
+
+    /* Stats page */
+    .stats-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-big-card {
+      background: #fff; border-radius: 12px; padding: 24px; text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .stat-big-card .big-value { font-size: 36px; font-weight: 700; color: #667eea; }
+    .stat-big-card .big-label { font-size: 14px; color: #888; margin-top: 4px; }
+
+    /* Keyword */
+    .keyword-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .keyword-tag {
+      background: #e8eaff; color: #667eea; padding: 8px 16px; border-radius: 20px;
+      font-size: 14px; font-weight: 500;
+    }
+    .keyword-tag .count { color: #888; font-size: 12px; margin-left: 4px; }
+
+    @media (max-width: 1200px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .chart-row { grid-template-columns: 1fr; }
+      .stats-big { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div class="login-container" id="loginScreen">
+  <div class="login-box">
+    <h1>ì•„ë¹ ì»¤ë®¤ë‹ˆí‹°</h1>
+    <p>ê´€ë¦¬ì í˜ì´ì§€</p>
+    <input type="email" class="login-input" id="loginEmail" placeholder="ì´ë©”ì¼" autocomplete="email">
+    <input type="password" class="login-input" id="loginPassword" placeholder="ë¹„ë°€ë²ˆí˜¸" autocomplete="current-password">
+    <button class="btn-login" id="btnLogin">ë¡œê·¸ì¸</button>
+    <p class="login-error" id="loginError"></p>
+  </div>
+</div>
+
+<!-- Admin App -->
+<div class="app" id="adminApp">
+  <nav class="sidebar">
+    <div class="sidebar-logo">ì•„ë¹ ì»¤ë®¤ë‹ˆí‹° <span>Admin</span></div>
+    <div class="sidebar-user" id="sidebarUser">
+      <strong>ê´€ë¦¬ì</strong>
+      <span>admin@example.com</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li class="active" data-page="dashboard">ğŸ“Š ëŒ€ì‹œë³´ë“œ</li>
+      <li data-page="stats">ğŸ“ˆ í†µê³„/ë¶„ì„</li>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">ê´€ë¦¬</div>
+      <li data-page="users">ğŸ‘¥ ì‚¬ìš©ì</li>
+      <li data-page="posts">ğŸ“ ê²Œì‹œê¸€</li>
+      <li data-page="comments">ğŸ’¬ ëŒ“ê¸€</li>
+      <li data-page="reports">ğŸš¨ ì‹ ê³  <span class="badge" id="reportBadge" style="display:none">0</span></li>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">ìš´ì˜</div>
+      <li data-page="push">ğŸ”¥ ì¸ê¸°ê¸€ í‘¸ì‹œ</li>
+      <li data-page="notifications">ğŸ”” ê³µì§€/ì•Œë¦¼</li>
+      <li data-page="banners">ğŸ–¼ï¸ ë°°ë„ˆ/íŒì—…</li>
+      <li data-page="categories">ğŸ“‚ ì¹´í…Œê³ ë¦¬</li>
+      <li data-page="appversion">ğŸ“± ì•± ë²„ì „</li>
+      <li data-page="contacts">ğŸ“© ë¬¸ì˜ ê´€ë¦¬ <span class="badge" id="contactBadge" style="display:none">0</span></li>
+      <li data-page="privacy">ğŸ“œ ê°œì¸ì •ë³´ì²˜ë¦¬ë°©ì¹¨</li>
+    </ul>
+    <button class="btn-logout" id="btnLogout">ë¡œê·¸ì•„ì›ƒ</button>
+  </nav>
+
+  <div class="main">
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <div class="page active" id="page-dashboard">
+      <h1 class="page-title">ëŒ€ì‹œë³´ë“œ</h1>
+      <div class="stats">
+        <div class="stat-card"><div class="label">ì „ì²´ ì‚¬ìš©ì</div><div class="value" id="statUsers">-</div></div>
+        <div class="stat-card"><div class="label">ì „ì²´ ê²Œì‹œê¸€</div><div class="value" id="statPosts">-</div></div>
+        <div class="stat-card"><div class="label">ë¯¸ì²˜ë¦¬ ì‹ ê³ </div><div class="value" id="statReports">-</div></div>
+        <div class="stat-card"><div class="label">ì˜¤ëŠ˜ ì‹ ê·œ ê°€ì…</div><div class="value" id="statNewUsers">-</div></div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card"><h3>ì¼ë³„ ê°€ì…ì ìˆ˜ (ìµœê·¼ 14ì¼)</h3><canvas id="chartSignups"></canvas></div>
+        <div class="chart-card"><h3>ì¼ë³„ ê²Œì‹œê¸€ ìˆ˜ (ìµœê·¼ 14ì¼)</h3><canvas id="chartPosts"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>ìµœê·¼ ê²Œì‹œê¸€</h2></div>
+        <table>
+          <thead><tr><th>ì œëª©</th><th>ì‘ì„±ì</th><th>ì¹´í…Œê³ ë¦¬</th><th>ì¢‹ì•„ìš”</th><th>ëŒ“ê¸€</th></tr></thead>
+          <tbody id="recentPostsTable"><tr><td colspan="5" class="loading">ë¡œë”© ì¤‘...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>ìµœê·¼ ì‹ ê³ </h2></div>
+        <table>
+          <thead><tr><th>ìœ í˜•</th><th>ì‚¬ìœ </th><th>ìƒíƒœ</th><th>ì¼ì‹œ</th></tr></thead>
+          <tbody id="recentReportsTable"><tr><td colspan="4" class="loading">ë¡œë”© ì¤‘...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== STATS ==================== -->
+    <div class="page" id="page-stats">
+      <h1 class="page-title">í†µê³„/ë¶„ì„</h1>
+      <div class="stats-big">
+        <div class="stat-big-card"><div class="big-value" id="statDAU">-</div><div class="big-label">ì˜¤ëŠ˜ í™œì„± ì‚¬ìš©ì (DAU)</div></div>
+        <div class="stat-big-card"><div class="big-value" id="statMAU">-</div><div class="big-label">ì›”ê°„ í™œì„± ì‚¬ìš©ì (MAU)</div></div>
+        <div class="stat-big-card"><div class="big-value" id="statTotalPosts">-</div><div class="big-label">ì „ì²´ ê²Œì‹œê¸€</div></div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-card"><h3>DAU ì¶”ì´ (ìµœê·¼ 30ì¼)</h3><canvas id="chartDAU"></canvas></div>
+        <div class="chart-card"><h3>ì¹´í…Œê³ ë¦¬ë³„ ê²Œì‹œê¸€ ë¶„í¬</h3><canvas id="chartCategory"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>ì¸ê¸° ê²€ìƒ‰ í‚¤ì›Œë“œ</h2></div>
+        <div class="keyword-list" id="keywordList"><span class="empty">ê²€ìƒ‰ ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤</span></div>
+      </div>
+    </div>
+
+    <!-- ==×¾vÒÚ$z{-®éÜj×«‹¸)¸ŠÉ©BrÒÀĞ¢²–C¢s2rÂ–6öã¢	øêârÂæÖS¢~Ëzºû«(ÎÈ¹ÎØÉrÂ6FVv÷'“¢~Ëzºû‚rÂFW63¢~É«N¸ù’Â«(ÎÉèBÂËªÙYÂ¸)®È¹Â¹;rÒÀĞ¢²–C¢sBrÂ–6öã¢	ùbrÂæÖS¢~ÉÊÉXN«(ÎÈ¹ÎØÉrÂ6FVv÷'“¢~ÉÊÉXBrÂFW63¢~ÉÊÉXB«:ºûÂÂØÈÂ«+ŞÙy‚«;^ÉÊrÒÀĞ¢²–C¢sRrÂ–6öã¢	ù:"rÂæÖS¢~«;^ÊxÈ*ÎÙZÒrÂ6FVv÷'“¢~«;^ÊxrÂFW63¢~É[Éx^¸ÛÉÛNØ«‚»òÉX¸+BrÒÀĞ¢Ó°Ğ¢ĞĞ¢&VæFW$6FVv÷&–W2‚“°Ğ¢Ò6F6‚†R’²6öç6öÆRæW'&÷"‚t6FVv÷'’W'&÷#¢rÂR“²ĞĞ§ĞĞ¦gVæ7F–öâ&VæFW$6FVv÷&–W2‚’°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v6FVv÷'”Æ—7Br’æ–ææW$…DÔÂÒ6FVv÷'”FFæÖ‚†2Â’’Óâ Ğ¢ÆÆ’6Æ73Ò&6BÖ—FVÒ"FFÖ–æFWƒÒ"G¶—Ò#àĞ¢Ç7â6Æ73Ò&6BÖ–6öâ#âG¶2æ–6öçÓÂ÷7ãàĞ¢ÆF—b6Æ73Ò&6BÖ–æfò#ãÇ7G&öæsâG¶2ææÖWÓÂ÷7G&öæsãÇ7ãâG¶2æFW67ÓÂ÷7ããÂöF—càĞ¢ÆF—b6Æ73Ò&7F–öç2#àĞ¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×6Ò"öæ6Æ–6³Ò&Ö÷fT6B‚G¶—ÒÂÓ’"G¶“ÓÓÓòvF—6&ÆVBs¢rwÓî)k#Âö'WGFöãàĞ¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×6Ò"öæ6Æ–6³Ò&Ö÷fT6B‚G¶—ÒÃ’"G¶“ÓÓÖ6FVv÷'”FFæÆVæwF‚ÓòvF—6&ÆVBs¢rwÓî)kÃÂö'WGFöãàĞ¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×6Ò'Fâ×&–Ö'’"öæ6Æ–6³Ò&VF—D6FVv÷'’‚G¶—Ò’#îÈ‰Ê	SÂö'WGFöãàĞ¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×6Ò'FâÖFævW""öæ6Æ–6³Ò'&VÖ÷fT6FVv÷'’‚G¶—Ò’#îÈ*ŞÊ	ÃÂö'WGFöãàĞ¢ÂöF—càĞ¢ÂöÆ“æ’æ¦ö–â‚rr“°Ğ§ĞĞ¦gVæ7F–öâÖ÷fT6B†–æFW‚ÂF—"’°Ğ¢6öç7BæWt–G‚Ò–æFW‚²F—#°Ğ¢–b†æWt–G‚ÂÇÂæWt–G‚ãÒ6FVv÷'”FFæÆVæwF‚’&WGW&ã°Ğ¢¶6FVv÷'”FF¶–æFW…ÒÂ6FVv÷'”FF¶æWt–G…ÕÒÒ¶6FVv÷'”FF¶æWt–G…ÒÂ6FVv÷'”FF¶–æFW…ÕÓ°Ğ¢&VæFW$6FVv÷&–W2‚“°Ğ§ĞĞ¦gVæ7F–öâ6†÷tFD6FVv÷'’‚’°Ğ¢6†÷tÖöFÂ†Æƒ#îË›NØXÎ«:ºjÂËiN«Âöƒ#àĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃîÉXNÉÛNËÙ‚ÉÛNºªÊx“ÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&æWt6D–6öâ"Æ6V†öÆFW#Ò/	ù8²#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃî«(ÎÈ¹ÎØÉÉÛNºhCÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&æWt6DæÖR"Æ6V†öÆFW#Ò.È8‚«(ÎÈ¹ÎØÉ#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃîË›NØXÎ«:ºjÂØ*CÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&æWt6D¶W’"Æ6V†öÆFW#Ò.ÉˆºË‚¹‰¸©BÙYÎ«ˆ#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃîÈJNº¨SÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&æWt6DFW62"Æ6V†öÆFW#Ò.«(ÎÈ¹ÎØÉÈJNº¨R#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖ7F–öç2#ãÆ'WGFöâ6Æ73Ò&'Fâ"öæ6Æ–6³Ò&6Æ÷6TÖöFÂ‚’#îËzÈhÃÂö'WGFöããÆ'WGFöâ6Æ73Ò&'Fâ'Fâ×&–Ö'’"öæ6Æ–6³Ò&FD6FVv÷'’‚’#îËiN«Âö'WGFöããÂöF—cæ“°Ğ§ĞĞ¦gVæ7F–öâFD6FVv÷'’‚’°Ğ¢6öç7B–6öâÒFö7VÖVçBævWDVÆVÖVçD'”–B‚væWt6D–6öâr’çfÇVRçG&–Ò‚’ÇÂ	ù8²s°Ğ¢6öç7BæÖRÒFö7VÖVçBævWDVÆVÖVçD'”–B‚væWt6DæÖRr’çfÇVRçG&–Ò‚“°Ğ¢6öç7B6FVv÷'’ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚væWt6D¶W’r’çfÇVRçG&–Ò‚“°Ğ¢6öç7BFW62ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚væWt6DFW62r’çfÇVRçG&–Ò‚“°Ğ¢–b‚æÖRÇÂ6FVv÷'’’²ÆW'B‚~ÉÛNºhN«;ÂË›NØXÎ«:ºjÂØ*Nº[ÂÉè^º
+^ÙYÈKÉ©Br“²&WGW&ã²ĞĞ¢6FVv÷'”FFçW6‚‡²–C¢7G&–ær„FFRææ÷r‚’’Â–6öâÂæÖRÂ6FVv÷'’ÂFW62Ò“°Ğ¢&VæFW$6FVv÷&–W2‚“²6Æ÷6TÖöFÂ‚“°Ğ§ĞĞ¦gVæ7F–öâVF—D6FVv÷'’†–G‚’°Ğ¢6öç7B2Ò6FVv÷'”FF¶–G…Ó°Ğ¢6†÷tÖöFÂ†Æƒ#îË›NØXÎ«:ºjÂÈ‰Ê	SÂöƒ#àĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃîÉXNÉÛNËÙƒÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&VF—D6D–6öâ"fÇVSÒ"G¶2æ–6öçÒ#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃî«(ÎÈ¹ÎØÉÉÛNºhCÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&VF—D6DæÖR"fÇVSÒ"G¶2ææÖWÒ#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃîË›NØXÎ«:ºjÂØ*CÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&VF—D6D¶W’"fÇVSÒ"G¶2æ6FVv÷'—Ò#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖf–VÆB#ãÆÆ&VÃîÈJNº¨SÂöÆ&VÃãÆ–çWBG—SÒ'FW‡B"–CÒ&VF—D6DFW62"fÇVSÒ"G¶2æFW67Ò#ãÂöF—càĞ¢ÆF—b6Æ73Ò&ÖöFÂÖ7F–öç2#ãÆ'WGFöâ6Æ73Ò&'Fâ"öæ6Æ–6³Ò&6Æ÷6TÖöFÂ‚’#îËzÈhÃÂö'WGFöããÆ'WGFöâ6Æ73Ò&'Fâ'Fâ×&–Ö'’"öæ6Æ–6³Ò'6fTVF—D6FVv÷'’‚G¶–G‡Ò’#îÊÉêSÂö'WGFöããÂöF—cæ“°Ğ§ĞĞ¦gVæ7F–öâ6fTVF—D6FVv÷'’†–G‚’°Ğ¢6FVv÷'”FF¶–G…Òæ–6öâÒFö7VÖVçBævWDVÆVÖVçD'”–B‚vVF—D6D–6öâr’çfÇVRçG&–Ò‚“°Ğ¢6FVv÷'”FF¶–G…ÒææÖRÒFö7VÖVçBævWDVÆVÖVçD'”–B‚vVF—D6DæÖRr’çfÇVRçG&–Ò‚“°Ğ¢6FVv÷'”FF¶–G…Òæ6FVv÷'’ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚vVF—D6D¶W’r’çfÇVRçG&–Ò‚“°Ğ¢6FVv÷'”FF¶–G…ÒæFW62ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚vVF—D6DFW62r’çfÇVRçG&–Ò‚“°Ğ¢&VæFW$6FVv÷&–W2‚“²6Æ÷6TÖöFÂ‚“°Ğ§ĞĞ¦gVæ7F–öâ&VÖ÷fT6FVv÷'’†–G‚’°Ğ¢–b‚6öæf—&Ò†"G¶6FVv÷'”FF¶–G…ÒææÖWÒ"Ë›NØXÎ«:ºjÎº[ÂÈ*ŞÊ	ÎÙYÈ¹Î«*È«^¸¸«˜Ãö’’&WGW&ã°Ğ¢6FVv÷'”FFç7Æ–6R†–G‚Â“²&VæFW$6FVv÷&–W2‚“°Ğ§ĞĞ¦7–æ2gVæ7F–öâ6fT6FVv÷&–W2‚’°Ğ¢v—BF"æ6öÆÆV7F–öâ‚v6öæf–rr’æFö2‚v6FVv÷&–W2r’ç6WB‡²Æ—7C¢6FVv÷'”FFÂWFFVDC¢f—&V&6Ræf—&W7F÷&Räf–VÆEfÇVRç6W'fW%F–ÖW7F×‚’Ò“°Ğ¢ÆW'B‚~Ë›NØXÎ«:ºjÎ«ÊÉê^¹	ÉxÈ«^¸¸¸ºBr“°Ğ§ĞĞ Ğ¢òòÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÒdU%4”ôâÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓĞĞ¦7–æ2gVæ7F–öâÆöDfW'6–öâ‚’°Ğ¢G'’°Ğ¢6öç7BFö2Òv—BF"æ6öÆÆV7F–öâ‚v6öæf–rr’æFö2‚vfW'6–öâr’ævWB‚“°Ğ¢–b†Fö2æW†—7G2’°Ğ¢6öç7BBÒFö2æFF‚“°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vÖ–åfW'6–öäæG&ö–Br’çfÇVRÒBæÖ–åfW'6–öäæG&ö–BÇÂrs°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vÖ–åfW'6–öä–÷2r’çfÇVRÒBæÖ–åfW'6–öä–÷2ÇÂrs°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vÆFW7EfW'6–öâr’çfÇVRÒBæÆFW7EfW'6–öâÇÂrs°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚wWFFTÖW76vRr’çfÇVRÒBçWFFTÖW76vRÇÂrs°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vf÷&6UWFFTVæ&ÆVBr’æ6†V6¶VBÒBæf÷&6UWFFTVæ&ÆVBÇÂfÇ6S°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚wÆ•7F÷&UW&Âr’çfÇVRÒBçÆ•7F÷&UW&ÂÇÂrs°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v7F÷&UW&Âr’çfÇVRÒBæ7F÷&UW&ÂÇÂrs°Ğ¢ĞĞ¢Ò6F6‚†R’²6öç6öÆRæW'&÷"‚tfW'6–öâÆöBW'&÷#¢rÂR“²ĞĞ§ĞĞ¦7–æ2gVæ7F–öâ6fTfW'6–öâ‚’°Ğ¢v—BF"æ6öÆÆV7F–öâ‚v6öæf–rr’æFö2‚vfW'6–öâr’ç6WB‡°Ğ¢Ö–åfW'6–öäæG&ö–C¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vÖ–åfW'6–öäæG&ö–Br’çfÇVRçG&–Ò‚’ÀĞ¢Ö–åfW'6–öä–÷3¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vÖ–åfW'6–öä–÷2r’çfÇVRçG&–Ò‚’ÀĞ¢ÆFW7EfW'6–öã¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vÆFW7EfW'6–öâr’çfÇVRçG&–Ò‚’ÀĞ¢WFFTÖW76vS¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚wWFFTÖW76vRr’çfÇVRçG&–Ò‚’ÀĞ¢f÷&6UWFFTVæ&ÆVC¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vf÷&6UWFFTVæ&ÆVBr’æ6†V6¶VBÀĞ¢Æ•7F÷&UW&Ã¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚wÆ•7F÷&UW&Âr’çfÇVRçG&–Ò‚’ÀĞ¢7F÷&UW&Ã¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v7F÷&UW&Âr’çfÇVRçG&–Ò‚’ÀĞ¢WFFVDC¢f—&V&6Ræf—&W7F÷&Räf–VÆEfÇVRç6W'fW%F–ÖW7F×‚Ğ¢Ò“°Ğ¢6öç7BVÂÒFö7VÖVçBævWDVÆVÖVçD'”–B‚wfW'6–öå6fU7FGW2r“°Ğ¢VÂçFW‡D6öçFVçBÒ~ÊÉê^¹
+‚s²6WEF–ÖV÷WB‚‚’ÓâVÂçFW‡D6öçFVçBÒrrÂ#“°Ğ§ĞĞ Ğ¢òòÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÒ4ôåD5E2ÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓĞĞ¦6öç7B4ôåD5Eô4DTtõ%•ôÄ$TÂÒ¶'Vs¢~»(N«{‚Èº«:rÆfVGW&S¢~«‹¸ªRÊ	ÎÉX‚rÇW6vS¢~ÉÛNÉª’ºËÉÙ‚rÆ÷F†W#¢~«‹Ø8wÓ°Ğ¦6öç7B4ôåD5Eõ5DEU5ôÄ$TÂÒ·VæF–æs¢~¸È«‹ÊIrÆç7vW&VC¢~¸»^»8É˜Nº8ÂwÓ°Ğ¦6öç7B4ôåD5Eõ5DEU5ô4ôÄõ"Ò·VæF–æs¢r6ScvS#"rÆç7vW&VC¢r3#vScwÓ°Ğ Ğ¦7–æ2gVæ7F–öâÆöD6öçF7G2‚’°Ğ¢G'’°Ğ¢6öç7B7FGW2ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7Df–ÇFW%7FGW2r’çfÇVS°Ğ¢6öç7B6FVv÷'’ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7Df–ÇFW$6FVv÷'’r’çfÇVS°Ğ¢ÆWBVW'’ÒF"æ6öÆÆV7F–öâ‚v6öçF7G2r“°Ğ¢–b‡7FGW2ÓÒvÆÂr’VW'’ÒVW'’çv†W&R‚w7FGW2rÂsÓÒrÇ7FGW2“°Ğ¢VW'’ÒVW'’æ÷&FW$'’‚v7&VFVDBrÂvFW62r“°Ğ¢6öç7B6æÒv—BVW'’æÆ–Ö—Bƒ’ævWB‚“°Ğ¢ÆWB6öçF7G2Ò6ææFö72æÖ†BÓâ‡¶–C¦Bæ–BÂââæBæFF‚—Ò’“°Ğ¢–b†6FVv÷'’ÓÒvÆÂr’6öçF7G2Ò6öçF7G2æf–ÇFW"†2Óâ2æ6FVv÷'’ÓÓÒ6FVv÷'’“°Ğ Ğ¢òò&FvR6÷Vç@Ğ¢6öç7BVæF–æt6÷VçBÒ6öçF7G2æf–ÇFW"†2Óâ2ç7FGW2ÓÓÒwVæF–ærr’æÆVæwFƒ°Ğ¢6öç7B&FvRÒFö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7D&FvRr“°Ğ¢–b‡7FGW2ÓÓÒvÆÂrÇÂ7FGW2ÓÓÒwVæF–ærr’°Ğ¢6öç7BÆÅVæF–ærÒ6ææFö72æf–ÇFW"†BÓâBæFF‚’ç7FGW2ÓÓÒwVæF–ærr’æÆVæwFƒ°Ğ¢&FvRçFW‡D6öçFVçBÒÆÅVæF–æs²&FvRç7G–ÆRæF—7Æ’ÒÆÅVæF–ærâòrr¢væöæRs°Ğ¢ĞĞ Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7D6÷VçBr’çFW‡D6öçFVçBÒG¶6öçF7G2æÆVæwF‡Ş«F°Ğ Ğ¢–b†6öçF7G2æÆVæwF‚ÓÓÒ’°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7DÆ—7Br’æ–ææW$…DÔÂÒsÆF—b6Æ73Ò&6&B"7G–ÆSÒ'FW‡BÖÆ–vã¦6VçFW#¶6öÆ÷#¢3“““·FF–æs£C‡ƒ²#îºËÉÙ«ÉxnÈ«^¸¸¸ºBãÂöF—câs°Ğ¢&WGW&ã°Ğ¢ĞĞ Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7DÆ—7Br’æ–ææW$…DÔÂÒ6öçF7G2æÖ†2Óâ°Ğ¢6öç7BFFRÒ2æ7&VFVDCòçFôFFRò2æ7&VFVDBçFôFFR‚’çFôÆö6ÆTFFU7G&–ær‚v¶òÔµ"r’¢rs°Ğ¢6öç7B7FGW46öÆ÷"Ò4ôåD5Eõ5DEU5ô4ôÄõ%¶2ç7FGW5ÒÇÂr3““’s°Ğ¢6öç7B7FGW4Æ&VÂÒ4ôåD5Eõ5DEU5ôÄ$TÅ¶2ç7FGW5ÒÇÂ2ç7FGW3°Ğ¢6öç7B6DÆ&VÂÒ4ôåD5Eô4DTtõ%•ôÄ$TÅ¶2æ6FVv÷'•ÒÇÂ2æ6FVv÷'“°Ğ¢&WGW&âÆF—b6Æ73Ò&6&B"7G–ÆSÒ&Ö&v–âÖ&÷GFöÓ£‡ƒ¶7W'6÷#§ö–çFW#¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v£gƒ²"öæ6Æ–6³Ò&÷Vä6öçF7DFWF–Â‚rG¶2æ–GÒr’#àĞ¢ÆF—b7G–ÆSÒ&fÆWƒ£²#àĞ¢ÆF—b7G–ÆSÒ&F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v£‡ƒ¶Ö&v–âÖ&÷GFöÓ£Gƒ²#àĞ¢Ç7â7G–ÆSÒ&föçB×6—¦S£'ƒ·FF–æs£'‚‡ƒ¶&÷&FW"×&F—W3£Gƒ¶&6¶w&÷VæC¢6cc&cS¶6öÆ÷#¢3ccc²#âG¶6DÆ&VÇÓÂ÷7ãàĞ¢Ç7â7G–ÆSÒ&föçB×6—¦S£'ƒ·FF–æs£'‚‡ƒ¶&÷&FW"×&F—W3£Gƒ¶&6¶w&÷VæC¢G·7FGW46öÆ÷'ÓS¶6öÆ÷#¢G·7FGW46öÆ÷'Ó¶föçB×vV–v‡C£c²#âG·7FGW4Æ&VÇÓÂ÷7ãàĞ¢ÂöF—càĞ¢ÆF—b7G–ÆSÒ&föçB×vV–v‡C£c¶föçB×6—¦S£Wƒ¶Ö&v–âÖ&÷GFöÓ£'ƒ²#âG¶2çF—FÆRÇÂrÊ	Îºª’ÉxnÉØÂ’wÓÂöF—càĞ¢ÆF—b7G–ÆSÒ&föçB×6—¦S£7ƒ¶6öÆ÷#¢3ƒƒƒ²#âG¶2æVÖ–ÂÇÂrwÒ+rG¶FFWÓÂöF—càĞ¢ÂöF—càĞ¢ÆF—b7G–ÆSÒ&6öÆ÷#¢6663¶föçB×6—¦S£#ƒ²#î(£ÂöF—càĞ¢ÂöF—cæ°Ğ¢Ò’æ¦ö–â‚rr“°Ğ¢Ò6F6‚†R’²6öç6öÆRæW'&÷"‚vÆöD6öçF7G2W'&÷#¢rÂR“²Fö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7DÆ—7Br’æ–ææW$…DÔÂÒsÆF—b6Æ73Ò&6&B"7G–ÆSÒ'FW‡BÖÆ–vã¦6VçFW#¶6öÆ÷#¢6SsF363·FF–æs£C‡ƒ²#îºËÉÙ‚ºÎ¹J’ÈºNØÊƒ¢r²RæÖW76vR²sÂöF—câs²ĞĞ§ĞĞ Ğ¦7–æ2gVæ7F–öâ÷Vä6öçF7DFWF–Â†6öçF7D–B’°Ğ¢6öç7BFö2Òv—BF"æ6öÆÆV7F–öâ‚v6öçF7G2r’æFö2†6öçF7D–B’ævWB‚“°Ğ¢–b‚Fö2æW†—7G2’&WGW&ã°Ğ¢6öç7B2Ò¶–C¦Fö2æ–BÂââæFö2æFF‚—Ó°Ğ¢6öç7BFFRÒ2æ7&VFVDCòçFôFFRò2æ7&VFVDBçFôFFR‚’çFôÆö6ÆU7G&–ær‚v¶òÔµ"r’¢rs°Ğ¢6öç7B6DÆ&VÂÒ4ôåD5Eô4DTtõ%•ôÄ$TÅ¶2æ6FVv÷'•ÒÇÂ2æ6FVv÷'“°Ğ¢6öç7B7FGW46öÆ÷"Ò4ôåD5Eõ5DEU5ô4ôÄõ%¶2ç7FGW5ÒÇÂr3““’s°Ğ¢6öç7B7FGW4Æ&VÂÒ4ôåD5Eõ5DEU5ôÄ$TÅ¶2ç7FGW5ÒÇÂ2ç7FGW3°Ğ¢6öç7BFWf–6RÒ2æFWf–6T–æfòòG¶2æFWf–6T–æfòæ÷7ÒG¶2æFWf–6T–æfòæ÷5fW'6–öçÒòÉ[G¶2æFWf–6T–æfòæfW'6–öçÖ¢rs°Ğ¢6öç7B–ÖvW2Ò†2æ–ÖvW2ÇÂµÒ’æÖ‡W&ÂÓâÆ–Ör7&3Ò"G·W&ÇÒ"7G–ÆSÒ'v–GFƒ£#ƒ¶†V–v‡C£#ƒ¶ö&¦V7BÖf—C¦6÷fW#¶&÷&FW"×&F—W3£‡ƒ¶7W'6÷#§ö–çFW#²"öæ6Æ–6³Ò'v–æF÷ræ÷Vâ‚rG·W&ÇÒrÂuö&Ææ²r’#æ’æ¦ö–â‚rr“°Ğ¢6öç7Bç7vW$‡FÖÂÒ2æç7vW"òÆF—b7G–ÆSÒ&Ö&v–â×F÷£gƒ·FF–æs£gƒ¶&6¶w&÷VæC¢6cc†c¶&÷&FW"×&F—W3£‡ƒ¶&÷&FW"ÖÆVgC£7‚6öÆ–B3#vSc²#àĞ¢ÆF—b7G–ÆSÒ&föçB×6—¦S£'ƒ¶6öÆ÷#¢3#vSc¶föçB×vV–v‡C£c¶Ö&v–âÖ&÷GFöÓ£Gƒ²#î«HºjÎÉé¸»^»8ÂöF—càĞ¢ÆF—b7G–ÆSÒ&föçB×6—¦S£Gƒ·v†—FR×76S§&R×w&²#âG¶2æç7vW'ÓÂöF—càĞ¢ÆF—b7G–ÆSÒ&föçB×6—¦S£'ƒ¶6öÆ÷#¢3“““¶Ö&v–â×F÷£‡ƒ²#âG¶2æç7vW&VDCòçFôFFRò2æç7vW&VDBçFôFFR‚’çFôÆö6ÆU7G&–ær‚v¶òÔµ"r’¢rwÓÂöF—càĞ¢ÂöF—cæ¢rs°Ğ Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7DÖöFÄ&öG’r’æ–ææW$…DÔÂÒ Ğ¢ÆF—b7G–ÆSÒ&F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v£‡ƒ¶Ö&v–âÖ&÷GFöÓ£gƒ²#àĞ¢Ç7â7G–ÆSÒ&föçB×6—¦S£'ƒ·FF–æs£'‚‡ƒ¶&÷&FW"×&F—W3£Gƒ¶&6¶w&÷VæC¢6cc&cS¶6öÆ÷#¢3ccc²#âG¶6DÆ&VÇÓÂ÷7ãàĞ¢Ç7â7G–ÆSÒ&föçB×6—¦S£'ƒ·FF–æs£'‚‡ƒ¶&÷&FW"×&F—W3£Gƒ¶&6¶w&÷VæC¢G·7FGW46öÆ÷'ÓS¶6öÆ÷#¢G·7FGW46öÆ÷'Ó¶föçB×vV–v‡C£c²#âG·7FGW4Æ&VÇÓÂ÷7ãàĞ¢ÂöF—càĞ¢Æƒ"7G–ÆSÒ&Ö&v–âÖ&÷GFöÓ£‡ƒ²#âG¶2çF—FÆRÇÂrÊ	Îºª’ÉxnÉØÂ’wÓÂöƒ#àĞ¢ÆF—b7G–ÆSÒ&föçB×6—¦S£7ƒ¶6öÆ÷#¢3ƒƒƒ¶Ö&v–âÖ&÷GFöÓ£gƒ²#âG¶2æVÖ–ÂÇÂrwÒ+rG¶FFWÒ+rG¶FWf–6WÓÂöF—càĞ¢ÆF—b7G–ÆSÒ&föçB×6—¦S£Wƒ¶Æ–æRÖ†V–v‡C£ãs·v†—FR×76S§&R×w&¶Ö&v–âÖ&÷GFöÓ£gƒ·FF–æs£gƒ¶&6¶w&÷VæC¢6c†c–f¶&÷&FW"×&F—W3£‡ƒ²#âG¶2æ6öçFVçBÇÂrwÓÂöF—càĞ¢G¶–ÖvW2òÆF—b7G–ÆSÒ&F—7Æ“¦fÆWƒ¶v£‡ƒ¶Ö&v–âÖ&÷GFöÓ£gƒ²#âG¶–ÖvW7ÓÂöF—cæ¢rwĞĞ¢G¶ç7vW$‡FÖÇĞĞ¢ÆF—b7G–ÆSÒ&Ö&v–â×F÷£#Gƒ¶&÷&FW"×F÷£‚6öÆ–B6VVS·FF–ær×F÷£gƒ²#àĞ¢ÆÆ&VÂ7G–ÆSÒ&föçB×6—¦S£7ƒ¶föçB×vV–v‡C£c¶F—7Æ“¦&Æö6³¶Ö&v–âÖ&÷GFöÓ£‡ƒ²#î¸»^»8ÉéÈKÂöÆ&VÃàĞ¢ÇFW‡F&V–CÒ&6öçF7Dç7vW$–çWB"7G–ÆSÒ'v–GFƒ£S¶Ö–âÖ†V–v‡C£ƒ·FF–æs£'ƒ¶&÷&FW#£‚6öÆ–B6FFC¶&÷&FW"×&F—W3£‡ƒ¶föçB×6—¦S£Gƒ·&W6—¦S§fW'F–6Ã²"Æ6V†öÆFW#Ò.¸»^»8ÉØBÉéÈKÙ[NÊ;ÎÈKÉ©Bâââ#âG¶2æç7vW"ÇÂrwÓÂ÷FW‡F&VàĞ¢ÆF—b7G–ÆSÒ&F—7Æ“¦fÆWƒ¶v£‡ƒ¶Ö&v–â×F÷£'ƒ²#àĞ¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×&–Ö'’"öæ6Æ–6³Ò'7V&Ö—D6öçF7Dç7vW"‚rG¶2æ–GÒr’"7G–ÆSÒ'FF–æs£‚#Gƒ²#î¸»^»8ÊÉêSÂö'WGFöãàĞ¢G¶2ç7FGW2ÓÓÒwVæF–ærròÆ'WGFöâ6Æ73Ò&'Fâ"öæ6Æ–6³Ò&Ö&´6öçF7Dç7vW&VB‚rG¶2æ–GÒr’"7G–ÆSÒ'FF–æs£‚#Gƒ¶&6¶w&÷VæC¢3#vSc¶6öÆ÷#¢6ffc¶&÷&FW#¦æöæS¶&÷&FW"×&F—W3£‡ƒ¶7W'6÷#§ö–çFW#²#î¸»^»8É˜Nº8ÂË)ºjÃÂö'WGFöãæ¢rwĞĞ¢ÂöF—càĞ¢ÂöF—càĞ¢°Ğ¢6öç7BÖöFÂÒFö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7DÖöFÂr“°Ğ¢ÖöFÂç7G–ÆRæF—7Æ’ÒvfÆW‚s°Ğ§ĞĞ Ğ¦gVæ7F–öâ6Æ÷6T6öçF7DÖöFÂ‚’°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7DÖöFÂr’ç7G–ÆRæF—7Æ’ÒvæöæRs°Ğ§ĞĞ Ğ¦7–æ2gVæ7F–öâ7V&Ö—D6öçF7Dç7vW"†6öçF7D–B’°Ğ¢6öç7Bç7vW"ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7Dç7vW$–çWBr’çfÇVRçG&–Ò‚“°Ğ¢–b‚ç7vW"’²ÆW'B‚~¸»^»8ÉØBÉè^º
+^Ù[NÊ;ÎÈKÉ©Bâr“²&WGW&ã²ĞĞ¢v—BF"æ6öÆÆV7F–öâ‚v6öçF7G2r’æFö2†6öçF7D–B’çWFFR‡°Ğ¢ç7vW"ÀĞ¢ç7vW&VDC¢f—&V&6Ræf—&W7F÷&Räf–VÆEfÇVRç6W'fW%F–ÖW7F×‚’ÀĞ¢7FGW3¢vç7vW&VBpĞ¢Ò“°Ğ¢ÆW'B‚~¸»^»8ÉÛBÊÉê^¹	ÉxÈ«^¸¸¸ºBâr“°Ğ¢6Æ÷6T6öçF7DÖöFÂ‚“°Ğ¢ÆöD6öçF7G2‚“°Ğ§ĞĞ Ğ¦7–æ2gVæ7F–öâÖ&´6öçF7Dç7vW&VB†6öçF7D–B’°Ğ¢v—BF"æ6öÆÆV7F–öâ‚v6öçF7G2r’æFö2†6öçF7D–B’çWFFR‡°Ğ¢7FGW3¢vç7vW&VBpĞ¢Ò“°Ğ¢6Æ÷6T6öçF7DÖöFÂ‚“°Ğ¢ÆöD6öçF7G2‚“°Ğ§ĞĞ Ğ¢òòÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÒ$•d5’ôÄ”5’ÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓÓĞĞ¦7–æ2gVæ7F–öâÆöE&—f7•öÆ–7’‚’°Ğ¢G'’°Ğ¢6öç7BFö2Òv—BF"æ6öÆÆV7F–öâ‚w6WGF–æw2r’æFö2‚w&—f7•öÆ–7’r’ævWB‚“°Ğ¢–b†Fö2æW†—7G2’°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7”6öçFVçBr’çfÇVRÒFö2æFF‚’æ6öçFVçBÇÂrs°Ğ¢–b†Fö2æFF‚’çWFFVDB’°Ğ¢6öç7BBÒFö2æFF‚’çWFFVDBçFôFFRòFö2æFF‚’çWFFVDBçFôFFR‚’¢æWrFFR†Fö2æFF‚’çWFFVDB“°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7”Æ7EWFFVBr’çFW‡D6öçFVçBÒ~ËYÎÊ(RÈ‰Ê	S¢r²BçFôÆö6ÆU7G&–ær‚v¶òÔµ"r“°Ğ¢ĞĞ¢ÒVÇ6R°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7”6öçFVçBr’çfÇVRÒrs°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7”Æ7EWFFVBr’çFW‡D6öçFVçBÒ~ÉXNÊxÉéÈK¹	Â¸+NÉªÉÛBÉxnÈ«^¸¸¸ºBâÉXN¹éÉyÉè^º
+RÙ¸BÊÉê^ÙYÈKÉ©Bâs°Ğ¢ĞĞ¢Ò6F6‚†R’°Ğ¢6öç6öÆRæW'&÷"‚~«	ÎÉÛÊ	^»;NË)ºjÎ»
+Ëš‚ºÎ¹9ÂÈºNØÊƒ¢rÂR“°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7”Æ7EWFFVBr’çFW‡D6öçFVçBÒ~ºÎ¹9ÂÈºNØÊƒ¢r²RæÖW76vS°Ğ¢ĞĞ§ĞĞ Ğ¦7–æ2gVæ7F–öâ6fU&—f7•öÆ–7’‚’°Ğ¢6öç7B6öçFVçBÒFö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7”6öçFVçBr’çfÇVS°Ğ¢G'’°Ğ¢v—BF"æ6öÆÆV7F–öâ‚w6WGF–æw2r’æFö2‚w&—f7•öÆ–7’r’ç6WB‡°Ğ¢6öçFVçC¢6öçFVçBÀĞ¢WFFVDC¢f—&V&6Ræf—&W7F÷&Räf–VÆEfÇVRç6W'fW%F–ÖW7F×‚Ğ¢ÒÂ²ÖW&vS¢G'VRÒ“°Ğ¢6öç7B7FGW2ÒFö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7•6fU7FGW2r“°Ğ¢7FGW2ç7G–ÆRæF—7Æ’Òv–æÆ–æRs°Ğ¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚w&—f7”Æ7EWFFVBr’çFW‡D6öçFVçBÒ~ËYÎÊ(RÈ‰Ê	S¢r²æWrFFR‚’çFôÆö6ÆU7G&–ær‚v¶òÔµ"r“°Ğ¢6WEF–ÖV÷WB‚‚’Óâ²7FGW2ç7G–ÆRæF—7Æ’ÒvæöæRs²ÒÂ3“°Ğ¢Ò6F6‚†R’²ÆW'B‚~ÊÉêRÈºNØÊƒ¢r²RæÖW76vR“²ĞĞ§ĞĞ Ğ¢òò–æ—F–Â&FvRÆö@Ğ§6WEF–ÖV÷WB†7–æ2‚’Óâ°Ğ¢G'’°Ğ¢6öç7BVæF–æu6æÒv—BF"æ6öÆÆV7F–öâ‚v6öçF7G2r’çv†W&R‚w7FGW2rÂsÓÒrÂwVæF–ærr’ævWB‚“°Ğ¢6öç7B&FvRÒFö7VÖVçBævWDVÆVÖVçD'”–B‚v6öçF7D&FvRr“°Ğ¢–b‡VæF–æu6æç6—¦Râ’²&FvRçFW‡D6öçFVçBÒVæF–æu6æç6—¦S²&FvRç7G–ÆRæF—7Æ’Òrs²ĞĞ¢Ò6F6‚†R’·ĞĞ§ÒÂ#“°Ğ£Â÷67&—CàĞ£Âö&öG“àĞ£Âö‡FÖÃàĞ
